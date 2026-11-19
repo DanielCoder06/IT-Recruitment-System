@@ -23,26 +23,27 @@ model User {
   job       Job[]
   applications Application[]
 
+  candidate    Candidate? 
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 enum JobStatus{
-  DRAFT     // Nháp 
-  PUBLISHED    // Đang tuyển dụng
-  CLOSED    // Đã đóng 
+  DRAFT    
+  PUBLISHED  
+  CLOSED    
 }
 
 model Job {
   id          String    @id @default(uuid())
-  title       String    // Tiêu đề công việc
-  description String    // Mô tả công việc
-  location    String    // Địa điểm 
-  salary      String    // Mức lương 
-  skills      String[]  //  Mảng kỹ năng 
+  title       String   
+  description String    
+  location    String   
+  salary      String   
+  skills      String[] 
   status      JobStatus @default(PUBLISHED)
   
-  // Khóa ngoại liên kết với bảng User (người đăng bài - có role COMPANY)
   companyId   String
   company     User      @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
@@ -61,9 +62,27 @@ model Application {
   candidateId String
   candidate   User     @relation(fields: [candidateId], references: [id], onDelete: Cascade)
 
-  status      String   @default("PENDING") // Trạng thái: PENDING, ACCEPTED, REJECTED
+  status      String   @default("PENDING") // PENDING, ACCEPTED, REJECTED
   createdAt   DateTime @default(now())
 
-  // Một ứng viên chỉ được ứng tuyển 1 lần vào 1 công việc
   @@unique([jobId, candidateId])
+}
+
+model Candidate {
+  id          String  @id @default(uuid())  
+
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  phone       String?
+  address     String?
+  dob         DateTime?
+
+  school      String?
+  major       String?
+  bio         String?  @db.Text 
+  skills      String[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

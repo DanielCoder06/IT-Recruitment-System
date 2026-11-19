@@ -10,5 +10,6 @@ router.use(requireAuth);
 router.use(requireRole(UserRole.CANDIDATE));
 
 router.get("/dashboard", CandidateController.getDashboard);
+router.get("/profile", CandidateController.getProfile);
 
 export default router;
