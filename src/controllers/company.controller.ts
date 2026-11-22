@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
 import { prisma } from "../configs/prisma.client";
 import sanitizeHtml from "sanitize-html";
-import { threadCpuUsage } from "node:process";
 
 export class CompanyController {
   // Render giao diện dashboard
@@ -318,7 +317,12 @@ export class CompanyController {
 
       const application = await prisma.application.findUnique({
         where: { id: applicationId },
-        include: { candidate: true, job: true },
+        include: {
+          candidate: {
+            include: { candidate: true },
+          },
+          job: true,
+        },
       });
 
       if (!application) {

@@ -10,6 +10,15 @@ block content
     form(action="/candidate/profile/edit" method="POST")
       .form-row
         .form-group
+          label Họ và tên (*)
+          input(type="text" name="fullName" required value=user.fullName placeholder="Nhập họ và tên...")
+        .form-group
+          label Ngày sinh
+          - const dobValue = candidate.dob ? new Date(candidate.dob).toISOString().split('T')[0] : ''
+          input(type="date" name="dob" value=dobValue)
+
+      .form-row
+        .form-group
           label Số điện thoại
           input(type="text" name="phone" value=candidate.phone || '' placeholder="VD: 0987654321")
         .form-group

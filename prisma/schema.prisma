@@ -82,7 +82,21 @@ model Candidate {
   major       String?
   bio         String?  @db.Text 
   skills      String[]
+  certificates String[]
+  projects  Project[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id  String @id @default(uuid())
+  candidateId String
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  title String
+  timeRange String?
+  techStack String?
+  repoUrl String?
+  description String? @db.Text
+  createdAt DateTime @default(now())
 }

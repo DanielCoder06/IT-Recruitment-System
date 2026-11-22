@@ -19,6 +19,9 @@ block content
       p.email= user.email
       hr.divider
       .contact-item
+        strong Ngày sinh
+        span= candidate.dob ? new Date(candidate.dob).toLocaleDateString('vi-VN') : 'Chưa cập nhật'
+      .contact-item
         strong Số điện thoại
         span= candidate.phone || 'Chưa cập nhật'
       .contact-item
@@ -42,10 +45,15 @@ block content
             span.skill-tag= skill
         else
           p(style="color: var(--text-muted); font-size: 14px;") Bạn chưa cập nhật kỹ năng nào.
+            
+      h3.section-title Dự án cá nhân 
+        
 
+      h3.section-title Giới thiệu bản thân
       if candidate.bio
-        h3.section-title Giới thiệu bản thân
-        div(style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.7;")!= candidate.bio
+        .job-description(style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.7;")!= candidate.bio
+      else
+        p(style="color: var(--text-muted); font-size: 14px;") Bạn chưa viết giới thiệu bản thân.
 
 block scripts
   script(src="/js/toast.js")
