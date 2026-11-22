@@ -1,0 +1,822 @@
+    === FILE: src/views/layouts/main.pug ===
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title || 'Hệ thống Tuyển dụng IT'
+    link(rel="stylesheet", href="/css/base.css")
+    link(rel="stylesheet", href="/css/navbar.css")
+    block styles
+      
+  body
+    header.navbar
+      .logo
+        a(href="/") IT-Recruitment 
+      
+      if user
+        nav.menu   
+          .nav-indicator 
+          a(href="/" class=(currentPath === '/' ? 'active' : '')) Trang chủ
+          if user.role === 'ADMIN'
+            a(href="/admin/users" class=(currentPath === '/admin/users' ? 'active' : '')) Quản trị
+          else if user.role === 'COMPANY'
+            a(href="/company/dashboard" class=(currentPath === '/company/dashboard' ? 'active' : '')) Trang Công ty
+          else 
+            a(href="/candidate/dashboard" class=(currentPath === '/candidate/dashboard' ? 'active' : '')) Trang Cá nhân
+            
+          a(href="/auth/logout" style="color: #ef4444;") Đăng xuất
+      else
+        nav.menu 
+          a(href="/" class=(currentPath === '/' ? 'active' : '')) Trang chủ
+          a(href="/auth/login" class=(currentPath === '/auth/login' ? 'active' : '')) Đăng nhập 
+          a(href="/auth/register" class=(currentPath === '/auth/register' ? 'active' : '')) Đăng ký
+
+    main.container
+      block content
+
+    footer.footer 
+      p © 2026 Hệ thống Tuyển dụng IT.\n
+=== FILE: src/views/auth/login.pug ===
+extends ../layouts/main.pug
+
+block styles
+  link(rel="stylesheet", href="/css/form.css")
+
+block content
+    .form-container
+        h2 Đăng nhập tài khoản 
+
+        if error 
+           p.error-msg(style="color: red; margin-bottom: 15px; text-align: center;")= error
+
+        form(action="/auth/login" method="POST" autocomplete="off")
+            .form-group 
+                label Email
+                input(type="email" name="email" required placeholder="Nhập email...")
+                label Mật khẩu
+                input(type="password" name="password" require placeholder="Nhập mật khẩu...")
+            button.btn(type="submit") Đăng nhập
+
+        p(style="text-align: center; margin-top: 15px;")
+            | Chưa có tài khoản? 
+            a(href="/auth/register") Đăng ký ngay\n
+=== FILE: src/views/auth/register.pug ===
+extends ../layouts/main.pug
+
+block styles
+  link(rel="stylesheet", href="/css/form.css")
+
+block content
+    .form-container
+        h2 Đăng ký tài khoản 
+
+        if error 
+           p.error-msg(style="color: red; margin-bottom: 15px; text-align: center;")= error
+
+        form(action="/auth/register" method="POST")
+            .form-group 
+                label Họ và tên
+                input(type="text" name="fullName" required placeholder="Nhập họ và tên...")
+                label Email
+                input(type="email" name="email" required placeholder="Nhập email...")
+                label Mật khẩu
+                input(type="password" name="password" require placeholder="Nhập mật khẩu...")
+                label Bạn là: 
+                select(name="role")
+                    option(value="CANDIDATE") Ứng viên (Tìm việc)
+                    option(value="COMPANY") Công ty (Tuyển dụng)
+            button.btn(type="submit") Đăng ký ngay\n
+=== FILE: src/views/home.pug ===
+extends layouts/main.pug
+
+block styles
+    link(rel="stylesheet", href="/css/home.css")
+    link(rel="stylesheet", href="/css/form.css")
+
+block content
+    .hero-section
+        h1 Chào mừng đến với Hệ thống Tuyển dụng IT
+        p Nền tảng kết nối hàng ngàn lập trình viên tài năng với các công ty công nghệ hàng đầu. Tìm kiếm công việc mơ ước của bạn ngay hôm nay!
+        
+        .hero-actions
+            if user
+                if user.role === 'ADMIN'
+                    a.btn.btn-primary(href="/admin/users") Vào trang Quản trị
+                else if user.role === 'COMPANY'
+                    a.btn.btn-primary(href="/company/dashboard") Vào trang Quản lý
+                else 
+                    a.btn.btn-primary(href="/candidate/dashboard") Vào Trang Cá Nhân
+            else
+                a.btn.btn-primary(href="/auth/register") Bắt đầu ngay
+                a.btn.btn-outline(href="/auth/login") Đăng nhập\n
+=== FILE: src/views/admin/users.pug ===
+extends ./layout.pug
+
+block content
+  h1.page-title Danh sách Người dùng
+  
+  .table-container
+    table
+      thead
+        tr
+          th Họ Tên
+          th Email
+          th Vai trò
+          th Ngày tham gia
+      tbody
+        each u in users
+          tr
+            td(style="font-weight: 500;")= u.fullName
+            td= u.email
+            td
+              if u.role === 'ADMIN'
+                span.badge.badge-admin Admin
+              else if u.role === 'COMPANY'
+                span.badge.badge-company Công ty
+              else
+                span.badge.badge-candidate Ứng viên
+            td(style="color: #64748b;")= u.createdAt.toLocaleDateString('vi-VN')\n
+=== FILE: src/views/admin/layout.pug ===
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/css/base.css")
+    link(rel="stylesheet", href="/css/admin.css")
+  body
+    .admin-wrapper
+      aside.sidebar
+        a.brand(href="/") IT Recruitment Admin
+        ul.menu
+          li 
+            a(href="/admin/users" class=(currentPath === '/admin/users' ? 'active' : '')) Quản lý Người dùng
+          li 
+            a(href="#") Quản lý Bài đăng
+          li 
+            a(href="#") Thống kê hệ thống
+          
+      .main-content
+        header.topbar
+          .user-info 
+            | Chào, 
+            strong= user ? user.role : 'Admin'
+          a.logout-btn(href="/auth/logout") Đăng xuất
+          
+        main.content-area
+          block content\n
+=== FILE: src/views/company/dashboard.pug ===
+extends ./layout.pug
+
+block content
+    h1.page-title Dashboard Công ty
+  
+    .card
+        h2 Chào mừng đến với trang quản trị của Công ty!
+        p(style="margin-top: 10px; color: #64748b;") Tại đây bạn có thể quản lý các bài đăng tuyển dụng và xem danh sách ứng viên nộp hồ sơ.\n
+=== FILE: src/views/company/create-job.pug ===
+extends ./layout.pug
+
+block styles
+  link(rel="stylesheet", href="/css/job.css")
+
+block content
+  h1.page-title(style="text-align: center") Đăng bài tuyển dụng mới
+  
+  .form-wrapper
+    form(action="/company/jobs/create" method="POST")
+      .form-group
+        label Tiêu đề công việc (*)
+        input(type="text" name="title" required placeholder="VD: Tuyển Backend Developer Node.js")
+      
+      .form-row
+        .form-group
+          label Địa điểm (*)
+          input(type="text" name="location" required placeholder="VD: Hà Nội, TP.HCM, Remote")
+        .form-group
+          label Mức lương (*)
+          input(type="text" name="salary" required placeholder="VD: 1000$ - 1500$")
+      
+      .form-group
+        label Kỹ năng (Cách nhau bằng dấu phẩy)
+        input(type="text" name="skills" placeholder="VD: Node.js, React, MongoDB")
+      
+      .form-group
+        label Mô tả công việc (*)
+        //- Thêm id="editor" để CKEditor tìm thấy
+        textarea#editor(name="description" placeholder="Mô tả chi tiết về công việc, yêu cầu, quyền lợi...")
+      
+      div(style="margin-top: 30px;")
+        button.btn-submit(type="submit") Đăng tuyển dụng
+        a.btn-cancel(href="/company/jobs") Hủy
+
+  //- Nhúng CKEditor 5 từ CDN
+  script(src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js")
+  
+  //- Khởi tạo CKEditor
+  script.
+    ClassicEditor
+      .create(document.querySelector('#editor'))
+      .catch(error => {
+        console.error(error);
+      });\n
+=== FILE: src/views/company/job-detail.pug ===
+extends ./layout.pug
+
+block styles
+    link(rel="stylesheet", href="/css/job.css")
+block content
+    .detail-header-wrapper
+        a.title-back(href="/company/jobs")
+            svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16")
+                path(fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z")
+            | Quay lại danh sách
+
+    .job-detail-container
+        .job-header
+            h1.job-title= job.title
+            .job-meta
+                div 
+                    strong Địa điểm: 
+                    span= job.location
+                div 
+                    strong Mức lương: 
+                    span= job.salary
+                div 
+                    strong Ngày đăng: 
+                    span= job.createdAt.toLocaleDateString('vi-VN')
+                div 
+                    strong Trạng thái: 
+                    span= job.status === 'PUBLISHED' ? 'Đang tuyển' : 'Bản nháp'
+            
+            .job-skills
+                each skill in job.skills
+                    span.skill-tag= skill
+
+        .job-description
+            h3 Mô tả công việc
+            //- Dùng != để render HTML từ CKEditor
+            div!= job.description\n
+=== FILE: src/views/company/jobs.pug ===
+extends ./layout.pug
+
+//- Include Mixin
+include ../mixins/toast.pug
+
+block styles
+  link(rel="stylesheet", href="/css/job.css")
+
+block content   
+    //- Gọi Mixin Toast
+    if success 
+        - const msg = success === 'updated' ? 'Cập nhật bài đăng thành công!' : 'Xóa bài đăng thành công!'
+        +toast(msg, 'success')
+
+    .page-header
+        h1.page-title Quản lý bài đăng tuyển dụng
+        a.form-edit(href="/company/jobs/create") + Đăng bài mới
+
+    .table-container
+        table 
+            thead
+                tr
+                    th Tiêu đề
+                    th Mức lương
+                    th Ngày đăng
+                    th Trạng thái
+                    th Hành động
+            tbody 
+                if jobs.length === 0
+                    tr
+                        td.empty-state(colspan="5")
+                            | Bạn chưa có bài đăng tuyển dụng nào. Hãy bấm "Đăng bài mới" để bắt đầu!
+                else 
+                    each job in jobs
+                        tr 
+                            td
+                                a.job-title-link(href=`/company/jobs/${job.id}`)= job.title
+                            td= job.salary
+                            td= job.createdAt.toLocaleDateString('vi-VN')
+                            td 
+                                if job.status === 'PUBLISHED'
+                                    span.badge.badge-accepted Đang tuyển 
+                                else
+                                    span.badge.badge-pending Bản nháp
+                            td.action-links
+                                a.btn-view(href=`/company/jobs/${job.id}`) Xem
+                                a.btn-edit(href=`/company/jobs/${job.id}/edit`) Sửa
+                                form.delete-form(action=`/company/jobs/${job.id}/delete` method="POST")
+                                    button.btn-delete(type="submit") Xóa
+
+//- Nhúng file JS
+block scripts
+    script(src="/js/jobs.js")
+    script(src="/js/toast.js")\n
+=== FILE: src/views/company/layout.pug ===
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    
+    link(rel="stylesheet", href="/css/base.css")
+    link(rel="stylesheet", href="/css/company.css")
+    
+    block styles
+  body
+    .company-layout
+      //- TOPBAR
+      header.topbar
+        .logo IT Recruitment Company
+        .user-actions
+          a(href="/company/profile") Trang cá nhân
+          a.btn-logout(href="/auth/logout") Đăng xuất
+        
+      //- BODY WRAPPER
+      .body-wrapper
+        //- SIDEBAR
+        aside.sidebar
+          ul.menu
+            li 
+              a(href="/company/dashboard" class=(currentPath === '/company/dashboard' ? 'active' : '')) Tổng quan
+            li 
+              a(href="/company/jobs" class=(currentPath.startsWith('/company/jobs') && !currentPath.includes('/applicants') ? 'active' : '')) Quản lý bài đăng
+            li 
+              a(href="/company/applications" class=(currentPath.startsWith('/company/applications') || currentPath.includes('/applicants') ? 'active' : '')) Quản lý đơn ứng tuyển
+            li 
+              a(href="/company/profile" class=(currentPath.startsWith('/company/profile') ? 'active' : '')) Hồ sơ công ty
+
+        //- MAIN CONTENT
+        main.main-content
+          block content
+          
+    //- 3. Khối nhúng Script dùng chung
+    block scripts\n
+=== FILE: src/views/company/edit-job.pug ===
+extends ./layout.pug
+
+block styles
+  link(rel="stylesheet", href="/css/job.css")
+
+block content
+    h1.page-title Chỉnh sửa bài đăng
+  
+    .form-wrapper
+        form#editForm(action=`/company/jobs/${job.id}/edit` method="POST")
+            .form-group
+                label Tiêu đề công việc (*)
+                input(type="text" name="title" required value=job.title)
+            .form-row
+                .form-group
+                    label Địa điểm (*)
+                    input(type="text" name="location" required value=job.location)
+                .form-group
+                    label Mức Lương (*)salary
+                    input(type="text" name="salary" required value=job.salary)
+            .form-group
+                label Kỹ năng (Cách nhau bằng dấu phẩy)
+                input(type="text" name="skills" required value=job.skills.join(', '))
+            .form-group
+                label Mô tả công việc (*)
+                textarea#editor(name="description")!= job.description
+
+            div(style="margin-top: 30px;")
+                button.btn-submit(type="submit") Cập nhật bài đăng 
+                a#btn-cancel.btn-cancel(href="/company/jobs") Hủy
+
+    script(src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js")
+    script(src="/js/edit-job.js")
+  
+\n
+=== FILE: src/views/company/applications.pug ===
+extends ./layout.pug
+
+block styles
+    link(rel="stylesheet", href="/css/applications.css")
+
+block content 
+    .page-header
+        h1.page-title Quản lý đơn ứng tuyển 
+
+    .table-container
+        table 
+            thead
+                tr
+                    th Tiêu đề công việc
+                    th Ngày đăng
+                    th Tổng ứng viên
+                    th Cập nhật mới nhất
+                    th Hành động
+            tbody 
+                if jobs.length === 0
+                    tr
+                        td.empty-state(colspan="5")
+                            | Mọi bài đăng của bạn chưa có người ứng tuyển
+                else 
+                    each job in jobs
+                        tr 
+                            td
+                                a.job-title-link(href=`/company/jobs/${job.id}`)= job.title
+                            td= job.createdAt.toLocaleDateString('vi-VN')
+                            td(style="text-align: center")
+                                span.job-total-candidate= job._count.applications
+                            td
+                                if job.applications.length > 0
+                                    = job.applications[0].createdAt.toLocaleDateString('vi-VN')
+                                else
+                                    | Chưa có
+                            td.action-links
+                                if job._count.applications > 0
+                                    a.btn-view(href=`/company/jobs/${job.id}/applicants`) Xem danh sách
+                                else
+                                    span(style="color: #94a3b8;") Trống\n
+=== FILE: src/views/company/applicants.pug ===
+extends ./layout.pug
+
+block styles
+    link(rel="stylesheet", href="/css/applicants.css")
+
+block content 
+    .page-header
+        a.btn-back(href="/company/applications") ← Quay lại danh sách quản lý
+        h1.page-title Ứng viên nộp đơn: <span class="job-title-highlight">#{job.title}</span>
+
+    if applications.length === 0
+        .empty-state
+            | Chưa có ứng viên nào nộp đơn vào vị trí này.
+            br
+            | Vui lòng chờ đợi hoặc chia sẻ bài đăng để thu hút thêm ứng viên nhé!
+    else
+        .applicant-grid
+            each app in applications
+                .applicant-card
+                    .card-header
+                        //- Lấy chữ cái đầu tiên của tên làm Avatar
+                        .avatar= app.candidate.fullName.charAt(0).toUpperCase()
+                        .info
+                            h3.candidate-name= app.candidate.fullName
+                            p.candidate-email= app.candidate.email
+                    
+                    .card-body
+                        .meta-item
+                            span.meta-label Ngày nộp:
+                            span.meta-value= app.createdAt.toLocaleDateString('vi-VN')
+                        .meta-item
+                            span.meta-label Trạng thái:
+                            span.badge.badge-pending= app.status
+                    
+                    .card-footer
+                        a.btn-view-cv(href=`/company/applications/${app.id}`) Xem hồ sơ & CV\n
+=== FILE: src/views/company/applicant-detail.pug ===
+extends ./layout.pug 
+
+include ../mixins/toast.pug
+
+block styles 
+    link(rel="stylesheet", href="/css/applicant-detail.css")
+
+block content 
+    if success
+        - const msg = success === 'accepted' ? 'Đã chấp nhận ứng viên!' : 'Đã từ chối ứng viên!'
+        +toast(msg, 'success')
+
+    - const backUrl = application.job ? `/company/jobs/${application.job.id}/applicants` : '/company/applications'
+    
+    .detail-header-wrapper
+        a.title-back(href=backUrl)
+            svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16")
+                path(fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z")
+            | Quay lại danh sách ứng viên 
+
+    .applicant-layout
+        //- ================= CỘT TRÁI =================
+        .main-details-scroll
+            .section-card
+                h3.title Technical Skills
+                .skills-container
+                    span.skill-tag JavaScript
+                    span.skill-tag Node.js
+                    span.skill-tag Express.js
+                    span.skill-tag PostgreSQL
+                    span.skill-tag Prisma
+                    span.skill-tag ReactJS
+                    span.skill-tag Docker
+
+            .section-card
+                h3.title Dự án đã tham gia
+                .timeline
+                    .timeline-item
+                        .project-header
+                            h4 Hệ thống Quản lý Bán hàng (E-commerce API)
+                            a.repo-link(href="https://github.com/example/ecommerce-api" target="_blank") GitHub Repo
+                        span.time 01/2025 - 06/2025
+                        .project-description
+                            p 
+                                strong Công nghệ: 
+                                | Node.js, Express, PostgreSQL, Prisma.
+                            p Thiết kế cơ sở dữ liệu và xây dựng RESTful API cho hệ thống bán hàng.
+
+            .section-card
+                h3.title Chứng chỉ
+                ul.cert-list
+                    li
+                        strong TOEIC 800
+                        span (IIG Việt Nam - 2024)
+                    li
+                        strong AWS Certified Cloud Practitioner
+                        span (Amazon Web Services - 2025)
+
+        //- ================= CỘT PHẢI =================
+        .profile-sidebar
+            .profile-basic
+                //- 1. Tính toán các giá trị an toàn trước
+                - const candName = application.candidate ? application.candidate.fullName : 'Không xác định'
+                - const candEmail = application.candidate ? application.candidate.email : 'Chưa có email'
+                - const avatarText = (candName !== 'Không xác định' && candName) ? candName.charAt(0).toUpperCase() : '?'
+
+                //- 2. Sau đó mới đưa vào HTML
+                .avatar-large= avatarText
+                h2= candName
+                p= candEmail
+            
+            hr
+
+            .education-info
+                h3 Học vấn
+                .edu-item
+                    p.edu-label Trường học:
+                    p.edu-value Đại học Bách Khoa TP.HCM
+                .edu-item
+                    p.edu-label Ngành học:
+                    p.edu-value Khoa học Máy tính
+                .edu-item
+                    p.edu-label Khóa:
+                    p.edu-value 2021 - 2025
+            
+            hr
+
+            .action-section
+                h3 Trạng thái
+                if application.status === 'PENDING'
+                    span.badge.badge-pending Đang chờ duyệt
+                else if application.status === 'ACCEPTED'
+                    span.badge.badge-accepted Đã chấp nhận
+                else 
+                    span.badge.badge-rejected Đã từ chối
+
+                if application.status === 'PENDING'
+                    .action-buttons(style="margin-top: 15px;")
+                        form(action=`/company/applications/${application.id}/status` method="POST" style="margin-bottom: 10px;")
+                            input(type="hidden" name="status" value="ACCEPTED")
+                            button.btn-accept(type="submit") Chấp nhận
+                        
+                        form(action=`/company/applications/${application.id}/status` method="POST")
+                            input(type="hidden" name="status" value="REJECTED")
+                            button.btn-reject(type="submit") Từ chối
+
+block scripts
+    script(src="/js/toast.js")\n
+=== FILE: src/views/candidate/layout.pug ===
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/css/base.css")
+    link(rel="stylesheet", href="/css/candidate.css")
+    block styles
+  body
+    .candidate-layout
+      header.topbar
+        .logo IT Recruitment Candidate
+        .user-actions
+          if user
+            span.user-name Chào, #{user.fullName}
+            a.btn-logout(href="/auth/logout") Đăng xuất
+        
+      .body-wrapper
+        aside.sidebar
+          ul.menu
+            li 
+              a(href="/candidate/dashboard" class=(currentPath === '/candidate/dashboard' ? 'active' : '')) Tổng quan
+            li 
+              a(href="/jobs" class=(currentPath.startsWith('/jobs') ? 'active' : '')) Tìm việc làm
+            li 
+              a(href="/candidate/applications" class=(currentPath === '/candidate/applications' ? 'active' : '')) Việc đã ứng tuyển
+            li 
+              a(href="/candidate/profile" class=(currentPath.startsWith('/candidate/profile') ? 'active' : '')) Hồ sơ cá nhân
+        main.main-content
+          block content
+          
+    block scripts\n
+=== FILE: src/views/candidate/dashboard.pug ===
+extends ./layout.pug
+
+block content
+    h1.page-title Chào mừng trở lại!
+
+    .card
+        h2.card-title Bạn đang tìm kiếm cơ hội mới?
+        p.card-desc Hàng ngàn công việc IT hấp dẫn đang chờ đón bạn. Hãy cập nhật CV và bắt đầu ứng tuyển ngay hôm nay.
+        a.btn.btn-primary(href="/jobs") Khám phá việc làm\n
+=== FILE: src/views/candidate/job-search.pug ===
+extends ./layout.pug
+
+block styles
+    link(rel="stylesheet", href="/css/job-search.css")
+
+block content
+    h1.page-title Cơ hội việc làm IT
+
+    if jobs.length === 0
+        .empty-state
+            | Hiện tại chưa có công việc nào đang tuyển. Vui lòng quay lại sau!
+    else 
+        .job-grid
+            each job in jobs    
+                .job-card 
+                    a.job-card-title(href=`/jobs/${job.id}`)= job.title
+                    .job-card-company   
+                        svg(xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16")
+                            path(d="M2.5 1A1.5 1.5 0 0 0 1 2.5v1A1.5 1.5 0 0 0 2.5 5h1A1.5 1.5 0 0 0 5 3.5v-1A1.5 1.5 0 0 0 3.5 1h-1Z")
+                        span= job.company.fullName
+                    .job-card-salary= job.salary 
+                    .job-card-tags
+                        each skill in job.skills
+                            span.job-tag= skill\n
+=== FILE: src/views/candidate/job-detail.pug ===
+extends ./layout.pug
+
+include ../mixins/toast.pug
+include ../mixins/back-button.pug
+
+block styles
+    link(rel="stylesheet", href="/css/job-search.css")
+
+block content 
+    if success === 'applied'
+        +toast('Ứng tuyển thành công! Nhà tuyển dụng sẽ sớm liên hệ với bạn.', 'success')
+    else if error === 'already_applied'
+        +toast('Bạn đã ứng tuyển vào công việc này rồi!', 'error')
+
+    +backButton('/jobs', 'Quay lại danh sách việc làm')
+
+    .job-detail-card 
+        .job-detail-header
+            h1.job-detail-title= job.title
+            .job-detail-meta 
+                span 
+                    strong Công ty: 
+                    | #{job.company.fullName}
+                span 
+                    strong Địa điểm: 
+                    | #{job.location || 'Đang cập nhật'}
+            .job-detail-salary= job.salary
+        
+        .job-detail-skills
+            each skill in job.skills
+                span.skill-tag= skill
+        
+        .job-detail-content
+            div.job-description!= job.description
+            
+        .job-detail-footer
+            if user && user.role === 'CANDIDATE'
+                if hasApplied
+                    button.btn-applied(type='button' disabled) Đã ứng tuyển
+                else  
+                    form(action=`/jobs/${job.id}/apply` method="POST")
+                        button.btn-apply(type='submit') Ứng tuyển ngay
+            else 
+                p.error-text Bạn cần đăng nhập bằng tài khoản Ứng viên để ứng tuyển.
+
+block scripts
+    script(src="/js/toast.js")\n
+=== FILE: src/views/candidate/profile.pug ===
+extends ./layout.pug
+
+include ../mixins/toast.pug
+
+block styles 
+    link(rel="stylesheet", href="/css/candidate-profile.css")
+
+block content
+    if success === 'updated'
+        +toast('Cập nhật hồ sơ thành công!', 'success')
+
+    .profile-topbar
+        h1.page-title Hồ sơ của tôi
+        a.form-edit(href="/candidate/profile/edit") Chỉnh sửa hồ sơ
+
+    .profile-container
+        .profile-sidebar
+            .avatar-large= user.fullName.charAt(0).toUpperCase()
+            h2= user.fullName
+            p.email= user.email
+            
+            hr.divider
+            
+            .contact-item
+                strong Số điện thoại
+                span= candidate.phone || 'Chưa cập nhật'
+            
+            .contact-item
+                strong Địa chỉ
+                span= candidate.address || 'Chưa cập nhật'
+
+        .profile-main
+            h3.section-title Học vấn
+            .edu-info
+                p 
+                    strong Trường học:
+                    span= candidate.school || 'Chưa cập nhật'
+                p 
+                    strong Ngành học:
+                    span= candidate.major || 'Chưa cập nhật'
+            
+            h3.section-title Kỹ năng chuyên môn
+            .skills-box
+                if candidate.skills && candidate.skills.length > 0
+                    each skill in candidate.skills
+                        span.skill-tag= skill
+                else
+                    p.empty-text Bạn chưa cập nhật kỹ năng nào.
+
+block scripts
+    script(src="/js/toast.js")\n
+=== FILE: src/views/candidate/edit-profile.pug ===
+extends ./layout.pug 
+
+include ../mixins/back-button.pug
+
+block styles
+    link(rel="stylesheet", href="/css/candidate-profile.css")
+
+block content 
+    .page-header-wrapper
+        +backButton('/candidate/profile', "Quay lại hồ sơ")
+        h1.page-title Chỉnh sửa hồ sơ cá nhân
+
+    .form-wrapper
+        form(action="/candidate/profile/edit" method="POST")
+            .form-row
+                .form-group
+                    label Số điện thoại
+                    input(type="text" name="phone" value=candidate.phone || '' placeholder="VD: 0987654321")
+                .form-group
+                    label Địa chỉ
+                    input(type="text" name="address" value=candidate.address || '' placeholder="VD: Hà Nội, TP.HCM")
+
+            .form-row
+                .form-group
+                    label Trường học
+                    input(type="text" name="school" value=candidate.school || '' placeholder="VD: Đại học Bách Khoa")
+                .form-group
+                    label Ngành học
+                    input(type="text" name="major" value=candidate.major || '' placeholder="VD: Khoa học máy tính")
+
+            .form-group
+                label Kỹ năng (Cách nhau bằng dấu phẩy)
+                input(type="text" name="skills" value=candidate.skills && candidate.skills.length > 0 ? candidate.skills.join(', ') : '' placeholder="VD: React, Node.js, PostgreSQL")
+
+            .form-group
+                label Giới thiệu bản thân
+                textarea#editor(name="bio" placeholder="Viết một đoạn ngắn giới thiệu về bản thân...")= candidate.bio || ''
+
+            .form-actions
+                button.btn.btn-submit(type="submit") Lưu thay đổi
+                a.btn.btn-cancel(href="/candidate/profile") Hủy bỏ
+    //- Nhúng CKEditor 5 từ CDN
+    script(src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js")
+  
+    //- Khởi tạo CKEditor
+    script.
+      ClassicEditor
+        .create(document.querySelector('#editor'))
+        .catch(error => {
+          console.error(error);
+        });\n
+=== FILE: src/views/mixins/toast.pug ===
+mixin toast(message, type)
+    if message
+        div#toast-message.toast-message(class=(type === 'error' ? 'toast-error' : 'toast-success'))
+            if type === 'error'
+                svg(xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ef4444" width="24" height="24")
+                    circle(cx="12" cy="12" r="12")
+                    path(d="M15 9l-6 6m0-6l6 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none")
+            else
+                svg(xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#10b981" width="24" height="24")
+                    circle(cx="12" cy="12" r="12")
+                    path(d="M17.5 7.5L10 15L6.5 11.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none")
+            
+            span= message\n
+=== FILE: src/views/mixins/back-button.pug ===
+mixin backButton(url, text='Quay lại')
+    a.title-back(href=url)
+        svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16")
+            path(fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z")
+        | #{text}\n

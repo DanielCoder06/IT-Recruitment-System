@@ -5,25 +5,31 @@ html(lang="vi")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title= title
     link(rel="stylesheet", href="/css/base.css")
-    link(rel="stylesheet", href="/css/admin.css")
-  body
-    .admin-wrapper
-      aside.sidebar
-        a.brand(href="/") IT Recruitment Admin
-        ul.menu
-          li 
-            a(href="/admin/users" class=(currentPath === '/admin/users' ? 'active' : '')) Quản lý Người dùng
-          li 
-            a(href="#") Quản lý Bài đăng
-          li 
-            a(href="#") Thống kê hệ thống
-          
-      .main-content
-        header.topbar
-          .user-info 
+  body.theme-admin
+    .app-shell
+      header.app-topbar
+        a.app-brand(href="/")
+          span IT-Recruitment
+          span.app-brand-badge Admin
+        .app-user-actions
+          span.user-greeting
             | Chào, 
-            strong= user ? user.role : 'Admin'
-          a.logout-btn(href="/auth/logout") Đăng xuất
+            strong= user ? user.fullName : 'Admin'
+          a.btn-logout(href="/auth/logout") Đăng xuất
           
-        main.content-area
+      .app-body
+        aside.app-sidebar
+          ul.sidebar-menu
+            li 
+              a(href="/admin/users" class=(currentPath === '/admin/users' ? 'active' : '')) Quản lý Người dùng
+            li 
+              a.disabled-link(href="javascript:void(0)")
+                span Quản lý Bài đăng
+                span.badge-soon Sắp có
+            li 
+              a.disabled-link(href="javascript:void(0)")
+                span Thống kê hệ thống
+                span.badge-soon Sắp có
+          
+        main.app-main
           block content

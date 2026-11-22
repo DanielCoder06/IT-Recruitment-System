@@ -1,40 +1,49 @@
+/* public/css/home.css */
 .hero-section {
   text-align: center;
-  padding: 80px 20px;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  margin-top: 20px;
+  padding: 80px 24px;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  margin-top: 24px;
 }
-.hero-section h1 {
-  font-size: 42px;
-  color: #1e293b;
+
+.hero-badge {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
   margin-bottom: 20px;
+}
+
+.hero-section h1 {
+  font-size: 40px;
+  color: var(--text-main);
+  margin-bottom: 16px;
   font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
 }
+
 .hero-section p {
-  font-size: 18px;
-  color: #64748b;
-  max-width: 600px;
-  margin: 0 auto 40px auto;
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 0 auto 36px auto;
 }
+
 .hero-actions {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
+
 .hero-actions .btn {
-  width: auto;
-  padding: 12px 30px;
-  text-decoration: none;
-  display: inline-block;
-}
-.btn-outline {
-  background: transparent;
-  color: #007bff;
-  border: 2px solid #007bff;
-}
-.btn-outline:hover {
-  background: #007bff;
-  color: white;
+  padding: 12px 28px;
+  font-size: 15px;
 }

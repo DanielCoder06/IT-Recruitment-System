@@ -1,28 +1,6 @@
-/* public/css/applicants.css */
-
-.page-header {
-  margin-bottom: 25px;
-}
-.btn-back {
-  display: inline-flex;
-  align-items: center;
-  color: #64748b;
-  font-weight: 600;
-  margin-bottom: 10px;
-  transition: 0.2s;
-}
-.btn-back:hover {
-  color: #007bff;
-}
-.page-title {
-  font-size: 24px;
-  color: #1e293b;
-  margin: 0;
-}
 .job-title-highlight {
   color: #007bff;
 }
-
 .applicant-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -34,9 +12,7 @@
   padding: 20px;
   border: 1px solid #e2e8f0;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  transition: 0.2s;
   display: flex;
   flex-direction: column;
 }
@@ -113,13 +89,4 @@
   background: #007bff;
   color: #fff;
   border-color: #007bff;
-}
-.empty-state {
-  background: #fff;
-  padding: 40px;
-  text-align: center;
-  border-radius: 8px;
-  color: #94a3b8;
-  font-size: 16px;
-  border: 1px dashed #cbd5e1;
 }

@@ -1,11 +1,13 @@
 extends ./layout.pug
-
-block styles
-  link(rel="stylesheet", href="/css/job.css")
+include ../mixins/back-button.pug
 
 block content
-  h1.page-title(style="text-align: center") Đăng bài tuyển dụng mới
-  
+  +backButton('/company/jobs', 'Quay lại danh sách')
+  .page-header
+    div
+      h1.page-title Đăng bài tuyển dụng mới
+      p.page-subtitle Điền đầy đủ thông tin công việc để thu hút ứng viên IT phù hợp
+
   .form-wrapper
     form(action="/company/jobs/create" method="POST")
       .form-group
@@ -26,20 +28,14 @@ block content
       
       .form-group
         label Mô tả công việc (*)
-        //- Thêm id="editor" để CKEditor tìm thấy
         textarea#editor(name="description" placeholder="Mô tả chi tiết về công việc, yêu cầu, quyền lợi...")
       
-      div(style="margin-top: 30px;")
-        button.btn-submit(type="submit") Đăng tuyển dụng
-        a.btn-cancel(href="/company/jobs") Hủy
+      .form-actions
+        button.btn.btn-primary(type="submit") Đăng tuyển dụng
+        a.btn.btn-cancel(href="/company/jobs") Hủy
 
-  //- Nhúng CKEditor 5 từ CDN
   script(src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js")
-  
-  //- Khởi tạo CKEditor
   script.
     ClassicEditor
       .create(document.querySelector('#editor'))
-      .catch(error => {
-        console.error(error);
-      });
+      .catch(error => console.error(error));

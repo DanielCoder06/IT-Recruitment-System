@@ -11,25 +11,22 @@ html(lang="vi")
   body
     header.navbar
       .logo
-        a(href="/") IT-Recruitment 
+        a(href="/") IT-Recruitment
       
-      if user
-        nav.menu   
-          .nav-indicator 
-          a(href="/" class=(currentPath === '/' ? 'active' : '')) Trang chủ
+      nav.menu 
+        a(href="/" class=(currentPath === '/' ? 'active' : '')) Trang chủ
+        a(href="/jobs" class=(currentPath && currentPath.startsWith('/jobs') ? 'active' : '')) Việc làm IT
+        if user
           if user.role === 'ADMIN'
-            a(href="/admin/users" class=(currentPath === '/admin/users' ? 'active' : '')) Quản trị
+            a(href="/admin/users" class=(currentPath && currentPath.startsWith('/admin') ? 'active' : '')) Trang Quản trị
           else if user.role === 'COMPANY'
-            a(href="/company/dashboard" class=(currentPath === '/company/dashboard' ? 'active' : '')) Trang Công ty
+            a(href="/company/dashboard" class=(currentPath && currentPath.startsWith('/company') ? 'active' : '')) Trang Công ty
           else 
-            a(href="/candidate/dashboard" class=(currentPath === '/candidate/dashboard' ? 'active' : '')) Trang Cá nhân
-            
-          a(href="/auth/logout" style="color: #ef4444;") Đăng xuất
-      else
-        nav.menu 
-          a(href="/" class=(currentPath === '/' ? 'active' : '')) Trang chủ
+            a(href="/candidate/dashboard" class=(currentPath && currentPath.startsWith('/candidate') ? 'active' : '')) Trang Cá nhân
+          a.btn-logout(href="/auth/logout") Đăng xuất
+        else
           a(href="/auth/login" class=(currentPath === '/auth/login' ? 'active' : '')) Đăng nhập 
-          a(href="/auth/register" class=(currentPath === '/auth/register' ? 'active' : '')) Đăng ký
+          a.nav-btn-register(href="/auth/register" class=(currentPath === '/auth/register' ? 'active' : '')) Đăng ký
 
     main.container
       block content

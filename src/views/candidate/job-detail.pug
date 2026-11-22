@@ -1,49 +1,52 @@
 extends ./layout.pug
-
 include ../mixins/toast.pug
+include ../mixins/back-button.pug
 
 block styles
-    link(rel="stylesheet", href="/css/job-search.css")
+  link(rel="stylesheet", href="/css/job-detail.css")
 
 block content 
-    if success === 'applied'
-        +toast('Ứng tuyển thành công! Nhà tuyển dụng sẽ sớm liên hệ với bạn.', 'success')
-    else if error === 'already_applied'
-        +toast('Bạn đã ứng tuyển vào công việc này rồi!', 'error')
+  if success === 'applied'
+    +toast('Ứng tuyển thành công! Nhà tuyển dụng sẽ sớm liên hệ với bạn.', 'success')
+  else if error === 'already_applied'
+    +toast('Bạn đã ứng tuyển vào công việc này rồi!', 'error')
 
-    a.btn-back(href="/jobs")
-        svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16")
-                path(fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z")
-        | Quay lại danh sách việc làm
+  +backButton('/jobs', 'Quay lại danh sách việc làm')
 
-    .job-detail-card 
-        .job-detail-header
-            h1.job-detail-title= job.title
-            .job-detail-meta 
-                span 
-                    strong Công ty: 
-                    | #{job.company.fullName}
-                span 
-                    strong Địa điểm: 
-                    | #{job.location || 'Đang cập nhật'}
-            .job-detail-salary= job.salary
+  .card.job-detail-wrapper
+    .job-detail-header
+      div
+        h1.job-detail-title= job.title
+        .job-detail-meta
+          span 
+            strong Công ty: 
+            | #{job.company.fullName}
+          span 
+            strong Địa điểm: 
+            | #{job.location || 'Đang cập nhật'}
+        .job-detail-salary-lg= job.salary
+    
+    .job-detail-section
+      h4.job-detail-section-label Kỹ năng yêu cầu
+      .job-detail-skills
+        each skill in job.skills
+          span.skill-tag= skill
+    
+    .job-detail-section
+      h3.job-detail-section-title Mô tả công việc
+      .job-description.job-detail-body!= job.description
         
-        .job-detail-skills
-            each skill in job.skills
-                span.skill-tag= skill
-        
-        .job-detail-content
-            div.job-description!= job.description
-        .job-detail-footer
-            if user && user.role === 'CANDIDATE'
-                if hasApplied
-                    button.btn-applied(type='button' disabled) Đã ứng tuyển
-                else  
-                    form(action=`/jobs/${job.id}/apply` method="POST")
-                        button.btn-apply(type='submit') Ứng tuyển ngay
-            else 
-                p(style="color: #ef4444; font-weight: bold;")
-                    | Bạn cần đăng nhập bằng tài khoản Ứng viên để ứng tuyển.
+    .job-detail-footer
+      if user && user.role === 'CANDIDATE'
+        if hasApplied
+          button.btn.btn-cancel.btn-applied-disabled(type='button' disabled) Đã ứng tuyển công việc này
+        else  
+          form(action=`/jobs/${job.id}/apply` method="POST")
+            button.btn.btn-primary.btn-apply-lg(type='submit') Ứng tuyển ngay
+      else if user
+        p.role-notice-text Bạn đang đăng nhập với vai trò #{user.role}. Chỉ tài khoản Ứng viên mới có thể ứng tuyển.
+      else 
+        a.btn.btn-primary.btn-apply-lg(href="/auth/login") Đăng nhập tài khoản Ứng viên để ứng tuyển
 
 block scripts
-    script(src="/js/toast.js")
+  script(src="/js/toast.js")

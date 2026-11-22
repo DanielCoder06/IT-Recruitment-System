@@ -43,7 +43,7 @@ export class AuthController {
         return res.redirect("/candidate/dashboard");
       }
     } catch (error: any) {
-      return res.render("register", {
+      return res.render("auth/register", {
         title: "Đăng ký tài khoản",
         error: error.message,
       });

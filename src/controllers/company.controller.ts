@@ -300,6 +300,7 @@ export class CompanyController {
       });
       res.render("company/applicants", {
         title: "Chi tiết ứng viên",
+        user: req.user,
         applications: applications,
         job: job,
         activeMenu: "applications",

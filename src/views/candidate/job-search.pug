@@ -1,25 +1,96 @@
 extends ./layout.pug
 
-block styles
-    link(rel="stylesheet", href="/css/job-search.css")
-
 block content
-    h1.page-title Cơ hội việc làm IT
+  .page-header
+    div
+      h1.page-title Cơ hội việc làm IT
+      p.page-subtitle Tìm thấy #{jobs.length} vị trí đang tuyển dụng
 
-    if jobs.length === 0
-        p(style="color: #64748b;")
-            | Hiện tại chưa có công việc nào đang tuyển. Vui lòng quay lại sau!
-    else 
-        .job-grid
-            each job in jobs    
-                .job-card 
-                    a.job-card-title(href=`/jobs/${job.id}`)= job.title
-                    .job-card-company   
-                        svg(xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16")
-                            path(d="M2.5 1A1.5 1.5 0 0 0 1 2.5v1A1.5 1.5 0 0 0 2.5 5h1A1.5 1.5 0 0 0 5 3.5v-1A1.5 1.5 0 0 0 3.5 1h-1Z")
-                        span= job.company.fullName
-                    .job-card-salary= job.salary 
-                    .job-card-tags
-                        each skill in job.skills
-                            span.job-tag= skill
-    
+  if jobs.length === 0
+    .empty-state
+      | Hiện tại chưa có công việc nào đang tuyển. Vui lòng quay lại sau!
+  else 
+    .split-container
+      //- CỘT TRÁI: DANH SÁCH VIỆC LÀM
+      .split-master
+        .split-filter-box
+          input#jobFilterInput(type="text" placeholder="Lọc nhanh theo vị trí, công ty, kỹ năng...")
+
+        each job, index in jobs
+          .master-card.job-item(
+            class=(index === 0 ? 'active' : '')
+            data-index=index
+            data-search=`${job.title} ${job.company.fullName} ${job.skills.join(' ')}`.toLowerCase()
+          )
+            div(style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px;")
+              a.job-title-link(href=`/jobs/${job.id}` style="font-weight: 700; font-size: 15.5px; color: var(--text-main); line-height: 1.4;")= job.title
+            div(style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;")= job.company.fullName
+            div(style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;")
+              span(style="color: var(--primary); font-weight: 700; font-size: 14px;")= job.salary
+              span(style="font-size: 12px; color: var(--text-muted);")= job.location || 'Toàn quốc'
+            div(style="display: flex; flex-wrap: wrap; gap: 6px;")
+              each skill in job.skills.slice(0, 4)
+                span.skill-tag(style="font-size: 11.5px; padding: 2px 8px;")= skill
+
+      //- CỘT PHẢI: CHI TIẾT CÔNG VIỆC ĐANG CHỌN
+      .split-detail
+        each job, index in jobs
+          .job-preview-pane(data-index=index style=(index === 0 ? 'display: block;' : 'display: none;'))
+            div(style="border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;")
+              div
+                h2(style="font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;")= job.title
+                div(style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--text-secondary);")
+                  span
+                    strong Công ty: 
+                    | #{job.company.fullName}
+                  span
+                    strong Địa điểm: 
+                    | #{job.location || 'Đang cập nhật'}
+                  span(style="color: var(--primary); font-weight: 700;")= job.salary
+              div(style="display: flex; gap: 10px;")
+                a.btn.btn-outline.btn-sm(href=`/jobs/${job.id}`) Mở trang chi tiết
+                if user && user.role === 'CANDIDATE'
+                  form(action=`/jobs/${job.id}/apply` method="POST")
+                    button.btn.btn-primary(type="submit") Ứng tuyển ngay
+                else if !user
+                  a.btn.btn-primary(href="/auth/login") Đăng nhập để ứng tuyển
+
+            div(style="margin-bottom: 20px;")
+              h4(style="font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;") Kỹ năng yêu cầu
+              div(style="display: flex; flex-wrap: wrap; gap: 8px;")
+                each skill in job.skills
+                  span.skill-tag= skill
+
+            div
+              h4(style="font-size: 15px; color: var(--text-main); margin-bottom: 12px;") Mô tả công việc
+              .job-description(style="font-size: 14.5px; line-height: 1.75; color: var(--text-secondary);")!= job.description
+
+block scripts
+  script.
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.job-item');
+      const panes = document.querySelectorAll('.job-preview-pane');
+      const filterInput = document.getElementById('jobFilterInput');
+
+      cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (window.innerWidth <= 992) return; // Mobile thì cho bấm link thẳng
+          e.preventDefault();
+          const idx = card.dataset.index;
+          cards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          panes.forEach(p => {
+            p.style.display = p.dataset.index === idx ? 'block' : 'none';
+          });
+        });
+      });
+
+      if (filterInput) {
+        filterInput.addEventListener('input', (e) => {
+          const kw = e.target.value.toLowerCase().trim();
+          cards.forEach(card => {
+            card.style.display = card.dataset.search.includes(kw) ? 'block' : 'none';
+          });
+        });
+      }
+    });

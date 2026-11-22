@@ -4,37 +4,36 @@ html(lang="vi")
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title= title
-    
     link(rel="stylesheet", href="/css/base.css")
-    link(rel="stylesheet", href="/css/company.css")
-    
     block styles
-  body
-    .company-layout
-      //- TOPBAR
-      header.topbar
-        .logo IT Recruitment Company
-        .user-actions
-          a(href="/company/profile") Trang cá nhân
+  body.theme-company
+    .app-shell
+      header.app-topbar
+        a.app-brand(href="/")
+          span IT-Recruitment
+          span.app-brand-badge Company
+        .app-user-actions
+          if user
+            span.user-greeting
+              | Chào, 
+              strong= user.fullName
           a.btn-logout(href="/auth/logout") Đăng xuất
         
-      //- BODY WRAPPER
-      .body-wrapper
-        //- SIDEBAR
-        aside.sidebar
-          ul.menu
+      .app-body
+        aside.app-sidebar
+          ul.sidebar-menu
             li 
               a(href="/company/dashboard" class=(currentPath === '/company/dashboard' ? 'active' : '')) Tổng quan
             li 
-              a(href="/company/jobs" class=(currentPath.startsWith('/company/jobs') && !currentPath.includes('/applicants') ? 'active' : '')) Quản lý bài đăng
+              a(href="/company/jobs" class=(currentPath && currentPath.startsWith('/company/jobs') && !currentPath.includes('/applicants') ? 'active' : '')) Quản lý bài đăng
             li 
-              a(href="/company/applications" class=(currentPath.startsWith('/company/applications') || currentPath.includes('/applicants') ? 'active' : '')) Quản lý đơn ứng tuyển
+              a(href="/company/applications" class=(currentPath && (currentPath.startsWith('/company/applications') || currentPath.includes('/applicants')) ? 'active' : '')) Quản lý đơn ứng tuyển
             li 
-              a(href="/company/profile" class=(currentPath.startsWith('/company/profile') ? 'active' : '')) Hồ sơ công ty
+              a.disabled-link(href="javascript:void(0)" title="Tính năng đang phát triển")
+                span Hồ sơ công ty
+                span.badge-soon Sắp có
 
-        //- MAIN CONTENT
-        main.main-content
+        main.app-main
           block content
           
-    //- 3. Khối nhúng Script dùng chung
     block scripts

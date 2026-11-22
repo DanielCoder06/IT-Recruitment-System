@@ -1,44 +1,51 @@
 extends ./layout.pug
+include ../mixins/toast.pug
 
 block styles 
-    link(rel="stylesheet", href="/css/candidate.css")
-    link(rel="stylesheet", href="/css/candidate-profile.css")
+  link(rel="stylesheet", href="/css/candidate-profile.css")
 
 block content
-    div.profile-topbar
-        h1.page-title Hồ sơ của tôi
-        a.form-edit(href="/candidate/profile/edit") Chỉnh sửa hồ sơ
+  if success === 'updated'
+    +toast('Cập nhật hồ sơ thành công!', 'success')
 
-    .profile-container
-        .profile-sidebar
-            .avatar-large= user.fullName.charAt(0).toUpperCase()
-            h2= user.fullName
-            p.email= user.email
-            
-            hr.divider
-            
-            .contact-item
-                strong Số điện thoại
-                span= candidate.phone || 'Chưa cập nhật'
-            
-            .contact-item
-                strong Địa chỉ
-                span= candidate.address || 'Chưa cập nhật'
+  .page-header
+    h1.page-title Hồ sơ cá nhân
+    a.btn.btn-primary(href="/candidate/profile/edit") Chỉnh sửa hồ sơ
 
-        .profile-main
-            h3.section-title Học vấn
-            .edu-info
-                p 
-                    strong Trường học:
-                    span= candidate.school || 'Chưa cập nhật'
-                p 
-                    strong Ngành học:
-                    span= candidate.major || 'Chưa cập nhật'
-            
-            h3.section-title(style="margin-top: 30px;") Kỹ năng chuyên môn
-            .skills-box
-                if candidate.skills && candidate.skills.length > 0
-                    each skill in candidate.skills
-                        span.skill-tag= skill
-                else
-                    p.empty-text Bạn chưa cập nhật kỹ năng nào.
+  .profile-container
+    .profile-sidebar
+      .avatar-circle.avatar-large= user.fullName.charAt(0).toUpperCase()
+      h2= user.fullName
+      p.email= user.email
+      hr.divider
+      .contact-item
+        strong Số điện thoại
+        span= candidate.phone || 'Chưa cập nhật'
+      .contact-item
+        strong Địa chỉ
+        span= candidate.address || 'Chưa cập nhật'
+
+    .profile-main
+      h3.section-title Học vấn
+      .edu-info(style="margin-bottom: 28px;")
+        p 
+          strong Trường học:
+          span= candidate.school || 'Chưa cập nhật'
+        p 
+          strong Ngành học:
+          span= candidate.major || 'Chưa cập nhật'
+      
+      h3.section-title Kỹ năng chuyên môn
+      .skills-box(style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;")
+        if candidate.skills && candidate.skills.length > 0
+          each skill in candidate.skills
+            span.skill-tag= skill
+        else
+          p(style="color: var(--text-muted); font-size: 14px;") Bạn chưa cập nhật kỹ năng nào.
+
+      if candidate.bio
+        h3.section-title Giới thiệu bản thân
+        div(style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.7;")!= candidate.bio
+
+block scripts
+  script(src="/js/toast.js")

@@ -11,5 +11,6 @@ router.use(requireRole(UserRole.CANDIDATE));
 
 router.get("/dashboard", CandidateController.getDashboard);
 router.get("/profile", CandidateController.getProfile);
+router.get("/profile/edit", CandidateController.getEditProfile);
 
 export default router;

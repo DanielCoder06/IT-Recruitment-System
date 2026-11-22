@@ -1,0 +1,105 @@
+.job-detail-wrapper {
+  width: 100%;
+  max-width: 100%;
+}
+
+.job-detail-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.job-detail-header > div:first-child {
+  flex: 1;
+  min-width: 280px;
+}
+
+.job-detail-title {
+  color: var(--text-main);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+}
+
+.job-detail-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.job-detail-salary {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.job-detail-salary-lg {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 12px;
+}
+
+.job-detail-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.job-detail-section {
+  margin-bottom: 24px;
+}
+
+.job-detail-section-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.job-detail-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.job-detail-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.job-detail-body {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.job-detail-footer {
+  border-top: 1px solid var(--border-color);
+  padding-top: 24px;
+  text-align: center;
+}
+
+.btn-apply-lg {
+  padding: 12px 36px;
+  font-size: 15px;
+}
+
+.btn-applied-disabled {
+  padding: 12px 32px;
+  cursor: not-allowed;
+}
+
+.role-notice-text {
+  color: var(--text-muted);
+  font-size: 14px;
+}

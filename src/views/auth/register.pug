@@ -4,22 +4,25 @@ block styles
   link(rel="stylesheet", href="/css/form.css")
 
 block content
-    .form-container
-        h2 Đăng ký tài khoản 
+  .form-container
+    h2 Đăng ký tài khoản 
 
-        if error 
-           p.error-msg(style="color: red; margin-bottom: 15px; text-align: center;")= error
+    if error 
+      p(style="color: var(--danger); background: var(--danger-bg); padding: 10px; border-radius: 6px; margin-bottom: 16px; text-align: center; font-size: 14px;")= error
 
-        form(action="/auth/register" method="POST")
-            .form-group 
-                label Họ và tên
-                input(type="text" name="fullName" required placeholder="Nhập họ và tên...")
-                label Email
-                input(type="email" name="email" required placeholder="Nhập email...")
-                label Mật khẩu
-                input(type="password" name="password" require placeholder="Nhập mật khẩu...")
-                label Bạn là: 
-                select(name="role")
-                    option(value="CANDIDATE") Ứng viên (Tìm việc)
-                    option(value="COMPANY") Công ty (Tuyển dụng)
-            button.btn(type="submit") Đăng ký ngay
+    form(action="/auth/register" method="POST")
+      .form-group 
+        label Họ và tên / Tên công ty
+        input(type="text" name="fullName" required placeholder="Nhập họ tên hoặc tên doanh nghiệp...")
+      .form-group
+        label Email
+        input(type="email" name="email" required placeholder="Nhập email...")
+      .form-group
+        label Mật khẩu
+        input(type="password" name="password" required placeholder="Tạo mật khẩu...")
+      .form-group
+        label Vai trò của bạn
+        select(name="role")
+          option(value="CANDIDATE") Ứng viên (Tìm việc làm IT)
+          option(value="COMPANY") Nhà tuyển dụng (Đăng tin tuyển dụng)
+      button.btn.btn-primary(type="submit") Đăng ký ngay

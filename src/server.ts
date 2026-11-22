@@ -1,4 +1,5 @@
 import express, { Request, Response } from "express";
+import { prisma } from "./configs/prisma.client";
 import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
@@ -26,19 +27,29 @@ app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 
 // Middleware kiểm tra token
-app.use((req: Request, res: Response, next) => {
+app.use(async (req: Request, res: Response, next) => {
   const token = req.cookies?.token;
   if (token) {
     try {
-      // Giải mã token để lấy thông tin
       const decoded = jwt.verify(
         token,
         process.env.JWT_SECRET || "fallback_secret",
-      ) as any;
-      res.locals.user = { id: decoded.userId, role: decoded.role };
+      ) as { userId: string };
+
+      const user = await prisma.user.findUnique({
+        where: { id: decoded.userId },
+        select: { id: true, fullName: true, email: true, role: true },
+      });
+
+      if (user) {
+        req.user = user;
+        res.locals.user = user;
+      }
     } catch (e) {
-      // Token lỗi thì bỏ qua
+      res.locals.user = null;
     }
+  } else {
+    res.locals.user = null;
   }
   res.locals.currentPath = req.path;
   next();

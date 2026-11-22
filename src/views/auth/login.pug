@@ -4,20 +4,21 @@ block styles
   link(rel="stylesheet", href="/css/form.css")
 
 block content
-    .form-container
-        h2 Đăng nhập tài khoản 
+  .form-container
+    h2 Đăng nhập tài khoản 
 
-        if error 
-           p.error-msg(style="color: red; margin-bottom: 15px; text-align: center;")= error
+    if error 
+      p(style="color: var(--danger); background: var(--danger-bg); padding: 10px; border-radius: 6px; margin-bottom: 16px; text-align: center; font-size: 14px;")= error
 
-        form(action="/auth/login" method="POST" autocomplete="off")
-            .form-group 
-                label Email
-                input(type="email" name="email" required placeholder="Nhập email...")
-                label Mật khẩu
-                input(type="password" name="password" require placeholder="Nhập mật khẩu...")
-            button.btn(type="submit") Đăng nhập
+    form(action="/auth/login" method="POST" autocomplete="off")
+      .form-group 
+        label Email
+        input(type="email" name="email" required placeholder="Nhập email...")
+      .form-group
+        label Mật khẩu
+        input(type="password" name="password" required autocomplete="current-password" placeholder="Nhập mật khẩu...")
+      button.btn.btn-primary(type="submit") Đăng nhập
 
-        p(style="text-align: center; margin-top: 15px;")
-            | Chưa có tài khoản? 
-            a(href="/auth/register") Đăng ký ngay
+    p(style="text-align: center; margin-top: 18px; font-size: 14px; color: var(--text-secondary);")
+      | Chưa có tài khoản? 
+      a(href="/auth/register" style="font-weight: 600;") Đăng ký ngay

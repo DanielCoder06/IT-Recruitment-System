@@ -1,22 +1,22 @@
 extends layouts/main.pug
 
 block styles
-    link(rel="stylesheet", href="/css/home.css")
-    link(rel="stylesheet", href="/css/form.css")
+  link(rel="stylesheet", href="/css/home.css")
 
 block content
-    .hero-section
-        h1 Chào mừng đến với Hệ thống Tuyển dụng IT
-        p Nền tảng kết nối hàng ngàn lập trình viên tài năng với các công ty công nghệ hàng đầu. Tìm kiếm công việc mơ ước của bạn ngay hôm nay!
-        
-        .hero-actions
-            if user
-                if user.role === 'ADMIN'
-                    a.btn(href="/admin/users") Vào trang Quản trị
-                else if user.role === 'COMPANY'
-                    a.btn(href="/company/dashboard") Vào trang Quản lý
-                else 
-                    a.btn(href="/candidate/dashboard") Vào Trang Cá Nhân
-            else
-                a.btn(href="/auth/register") Bắt đầu ngay
-                a.btn.btn-outline(href="/auth/login") Đăng nhập
+  .hero-section
+    span.hero-badge Nền tảng kết nối nhân tài công nghệ
+    h1 Tìm kiếm công việc IT mơ ước của bạn
+    p Kết nối trực tiếp hàng ngàn lập trình viên tài năng với các doanh nghiệp công nghệ hàng đầu. Ứng tuyển nhanh chóng chỉ với một cú nhấp chuột.
+    
+    .hero-actions
+      a.btn.btn-primary(href="/jobs") Khám phá việc làm ngay
+      if user
+        if user.role === 'ADMIN'
+          a.btn.btn-outline(href="/admin/users") Vào trang Quản trị
+        else if user.role === 'COMPANY'
+          a.btn.btn-outline(href="/company/dashboard") Quản lý tuyển dụng
+        else 
+          a.btn.btn-outline(href="/candidate/dashboard") Bảng điều khiển cá nhân
+      else
+        a.btn.btn-outline(href="/auth/login") Đăng nhập tài khoản
