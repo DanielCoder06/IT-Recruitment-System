@@ -16,15 +16,19 @@ export class CandidateController {
       const userId = req.user?.id;
       const user = await prisma.user.findUnique({
         where: { id: userId },
-        include: { candidate: true },
+        include: {
+          candidate: {
+            include: { projects: { orderBy: { createdAt: "asc" } } },
+          },
+        },
       });
-
       if (!user) return res.redirect("/auth/login");
 
       let candidate = user.candidate;
       if (!candidate) {
         candidate = await prisma.candidate.create({
           data: { userId: user.id },
+          include: { projects: true },
         });
       }
 
@@ -32,6 +36,7 @@ export class CandidateController {
         title: "Hồ sơ cá nhân",
         user: user,
         candidate: candidate,
+        success: req.query.success,
       });
     } catch (error: any) {
       res.status(500).send("Lỗi tải hồ sơ: " + error.message);
@@ -44,7 +49,11 @@ export class CandidateController {
       const userId = req.user?.id;
       const user = await prisma.user.findUnique({
         where: { id: userId },
-        include: { candidate: true },
+        include: {
+          candidate: {
+            include: { projects: { orderBy: { createdAt: "asc" } } },
+          },
+        },
       });
 
       if (!userId || !user) return res.redirect("/candidate/profile");
@@ -66,8 +75,32 @@ export class CandidateController {
         return res.redirect("/auth/login");
       }
 
-      const { phone, address, dob, school, major, skills, bio } = req.body;
-      const parsedDob = dob ? new Date(dob) : null;
+      const {
+        fullName,
+        phone,
+        address,
+        dob,
+        school,
+        major,
+        skills,
+        bio,
+        certificates,
+        projectTitles,
+        projectTimes,
+        projectTechs,
+        projectUrls,
+        projectDescs,
+      } = req.body;
+
+      // 1. Cập nhật họ tên trên bảng User nếu có nhập
+      if (fullName && fullName.trim()) {
+        await prisma.user.update({
+          where: { id: userId },
+          data: { fullName: fullName.trim() },
+        });
+      }
+
+      // 2. Xử lý mảng kỹ năng & chứng chỉ
       const skillArray = skills
         ? skills
             .split(",")
@@ -75,48 +108,94 @@ export class CandidateController {
             .filter(Boolean)
         : [];
 
-      const cleanBio = sanitizeHtml(bio, {
-        allowedTags: [
-          "p",
-          "br",
-          "strong",
-          "em",
-          "u",
-          "h2",
-          "h3",
-          "ul",
-          "ol",
-          "li",
-          "a",
-        ],
-        allowedAttributes: { a: ["href", "target"] },
-      });
+      const certArray = certificates
+        ? certificates
+            .split(/\r?\n|,/)
+            .map((c: string) => c.trim())
+            .filter(Boolean)
+        : [];
+
+      // 3. Chuẩn hóa danh sách dự án cá nhân
+      const toArray = (val: any) =>
+        Array.isArray(val) ? val : val !== undefined ? [val] : [];
+
+      const titles = toArray(projectTitles);
+      const times = toArray(projectTimes);
+      const techs = toArray(projectTechs);
+      const urls = toArray(projectUrls);
+      const descs = toArray(projectDescs);
+
+      const projectsData = titles
+        .map((title: string, idx: number) => ({
+          title: String(title || "").trim(),
+          timeRange: String(times[idx] || "").trim() || null,
+          techStack: String(techs[idx] || "").trim() || null,
+          repoUrl: String(urls[idx] || "").trim() || null,
+          description: String(descs[idx] || "").trim() || null,
+        }))
+        .filter((p) => p.title.length > 0);
+
+      // 4. Xử lý ngày sinh hợp lệ & làm sạch HTML của bio
+      let parsedDob: Date | null = null;
+      if (dob) {
+        const d = new Date(dob);
+        if (!isNaN(d.getTime())) {
+          parsedDob = d;
+        }
+      }
+
+      const cleanBio = bio
+        ? sanitizeHtml(bio, {
+            allowedTags: [
+              "p",
+              "br",
+              "strong",
+              "em",
+              "u",
+              "h2",
+              "h3",
+              "ul",
+              "ol",
+              "li",
+              "a",
+            ],
+            allowedAttributes: { a: ["href", "target"] },
+          })
+        : null;
+
+      // 5. Lưu đồng bộ vào bảng Candidate & Project
+      const baseData = {
+        phone: phone?.trim() || null,
+        address: address?.trim() || null,
+        dob: parsedDob,
+        school: school?.trim() || null,
+        major: major?.trim() || null,
+        skills: skillArray,
+        certificates: certArray,
+        bio: cleanBio,
+      };
 
       await prisma.candidate.upsert({
         where: { userId: userId },
         update: {
-          phone: phone || null,
-          address: address || null,
-          dob: parsedDob,
-          school: school || null,
-          major: major || null,
-          skills: skillArray,
-          bio: cleanBio,
+          ...baseData,
+          projects: {
+            deleteMany: {}, // Xóa danh sách dự án cũ
+            create: projectsData, // Ghi lại danh sách dự án mới
+          },
         },
         create: {
           userId: userId,
-          phone: phone || null,
-          address: address || null,
-          dob: parsedDob,
-          school: school || null,
-          major: major || null,
-          skills: skillArray,
-          bio: cleanBio,
+          ...baseData,
+          projects: {
+            create: projectsData,
+          },
         },
       });
 
       res.redirect("/candidate/profile?success=updated");
     } catch (error: any) {
+      console.error("Lỗi cập nhật hồ sơ:", error);
       res.status(500).send("Lỗi cập nhật hồ sơ: " + error.message);
     }
   }

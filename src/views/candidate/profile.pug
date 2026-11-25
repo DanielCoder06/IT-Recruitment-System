@@ -2,7 +2,7 @@ extends ./layout.pug
 include ../mixins/toast.pug
 
 block styles 
-  link(rel="stylesheet", href="/css/candidate-profile.css")
+  link(rel="stylesheet", href="/css/candidate/candidate-profile.css")
 
 block content
   if success === 'updated'
@@ -47,7 +47,24 @@ block content
           p(style="color: var(--text-muted); font-size: 14px;") Bạn chưa cập nhật kỹ năng nào.
             
       h3.section-title Dự án cá nhân 
-        
+      if candidate.projects && candidate.projects.length > 0
+        .project-grid
+          each proj in candidate.projects
+            .project-card
+              .project-card-header
+                h4.project-card-title= proj.title
+                if proj.repoUrl
+                  a.repo-link(href=proj.repoUrl target="_blank") Github
+              if proj.timeRange
+                span.project-time= proj.timeRange 
+              if proj.techStack
+                p.project-tech
+                  strong Công nghệ sử dụng: 
+                    | #{proj.techStack}
+              if proj.description
+                p.project-desc= proj.description
+      else 
+        p.empty-text Bạn chưa cập nhật dự án cá nhân nào.                              
 
       h3.section-title Giới thiệu bản thân
       if candidate.bio

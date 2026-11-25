@@ -1,6 +1,9 @@
 extends ./layout.pug 
 include ../mixins/back-button.pug
 
+block styles
+  link(rel="stylesheet", href="/css/candidate/profile.css")
+
 block content 
   +backButton('/candidate/profile', 'Quay lại hồ sơ')
   .page-header
@@ -36,6 +39,38 @@ block content
       .form-group
         label Kỹ năng (Cách nhau bằng dấu phẩy)
         input(type="text" name="skills" value=candidate.skills && candidate.skills.length > 0 ? candidate.skills.join(', ') : '' placeholder="VD: React, Node.js, PostgreSQL")
+      
+      .form-group
+        label Chứng chỉ (Cách nhau bằng dấu phẩy hoặc xuống dòng)
+        textarea(name="certificates" rows="3" placeholder="VD: TOEIC 800 (IIG - 2024), AWS Cloud Practitioner")= candidate.certificates && candidate.certificates.length > 0 ? candidate.certificates.join('\n') : ''
+
+      .form-group
+        .project-edit-header
+          label Dự án cá nhân đã tham gia
+          button#addProjectBtn.btn.btn-outline.btn-sm(type="button") + Thêm dự án
+
+        #projectsContainer
+          if candidate.projects && candidate.projects.length > 0
+            each proj in candidate.projects
+              .project-edit-card
+                .form-row
+                  .form-group
+                    label Tên dự án (*)
+                    input(type="text" name="projectTitles[]" required value=proj.title placeholder="VD: Website Tuyển dụng IT")
+                  .form-group
+                    label Thời gian thực hiện
+                    input(type="text" name="projectTimes[]" value=proj.timeRange || '' placeholder="VD: 01/2025 - 06/2025")
+                .form-row
+                  .form-group
+                    label Công nghệ sử dụng
+                    input(type="text" name="projectTechs[]" value=proj.techStack || '' placeholder="VD: Node.js, Express, PostgreSQL")
+                  .form-group
+                    label Link GitHub / Demo
+                    input(type="url" name="projectUrls[]" value=proj.repoUrl || '' placeholder="https://github.com/...")
+                .form-group.project-desc-group
+                  label Mô tả ngắn dự án
+                  textarea(name="projectDescs[]" rows="2" placeholder="Mô tả vai trò và các tính năng chính...")= proj.description || ''
+                button.btn.btn-danger.btn-sm.remove-project-btn(type="button") Xóa dự án này
 
       .form-group
         label Giới thiệu bản thân
@@ -45,6 +80,6 @@ block content
         button.btn.btn-primary(type="submit") Lưu thay đổi
         a.btn.btn-cancel(href="/candidate/profile") Hủy bỏ
 
+block scripts
   script(src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js")
-  script.
-    ClassicEditor.create(document.querySelector('#editor')).catch(console.error);
+  script(src="/js/candidate/edit-profile.js")
