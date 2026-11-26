@@ -1,8 +1,7 @@
-/* public/css/home.css */
 .hero-section {
   text-align: center;
   padding: 80px 24px;
-  background: #ffffff;
+  background: var(--bg-surface);
   border-radius: 20px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-md);
@@ -43,7 +42,4 @@
   flex-wrap: wrap;
 }
 
-.hero-actions .btn {
-  padding: 12px 28px;
-  font-size: 15px;
-}
+.hero-actions .btn { padding: 12px 28px; font-size: 15px; }

@@ -5,60 +5,44 @@
   gap: 8px;
   margin-bottom: 6px;
 }
-
 .job-item-title {
   font-weight: 700;
   font-size: 15.5px;
   color: var(--text-main);
   line-height: 1.4;
 }
-
 .job-item:hover .job-item-title,
 .job-item.active .job-item-title {
   color: var(--primary);
 }
-
 .job-item-company {
   font-size: 13px;
   color: var(--text-secondary);
   margin-bottom: 8px;
 }
-
 .job-item-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
 }
-
 .job-item-salary {
   color: var(--primary);
   font-weight: 700;
   font-size: 14px;
 }
-
 .job-item-location {
   font-size: 12px;
   color: var(--text-muted);
 }
-
 .job-item-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-
 .skill-tag-sm {
   font-size: 11.5px;
   padding: 2px 8px;
-}
-
-.job-preview-pane {
-  display: none;
-}
-
-.job-preview-pane.active {
-  display: block;
 }
 
 .preview-header {
@@ -71,19 +55,16 @@
   gap: 16px;
   flex-wrap: wrap;
 }
-
 .preview-info {
   flex: 1;
   min-width: 260px;
 }
-
 .preview-title {
   font-size: 22px;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 8px;
 }
-
 .preview-meta {
   display: flex;
   gap: 16px;
@@ -91,57 +72,39 @@
   font-size: 14px;
   color: var(--text-secondary);
 }
-
 .preview-salary {
   color: var(--primary);
   font-weight: 700;
 }
-
 .preview-actions {
   display: flex;
   gap: 10px;
   flex-shrink: 0;
 }
-
 .preview-section {
   margin-bottom: 20px;
 }
-
 .preview-section-label {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 10px;
 }
-
 .preview-section-title {
   font-size: 15px;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 12px;
 }
-
 .preview-skills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-
 .preview-description {
   font-size: 14.5px;
   line-height: 1.75;
   color: var(--text-secondary);
-}
-
-.filter-empty-msg {
-  display: none;
-  text-align: center;
-  padding: 32px 16px;
-  color: var(--text-muted);
-  font-size: 14px;
-  background: var(--bg-surface);
-  border-radius: var(--radius-md);
-  border: 1px dashed var(--border-color);
 }
 
 .preview-placeholder {
@@ -155,20 +118,17 @@
   color: var(--text-muted);
   padding: 40px 24px;
 }
-
 .preview-placeholder svg {
   color: var(--primary);
   opacity: 0.7;
   margin-bottom: 16px;
 }
-
 .preview-placeholder h3 {
   font-size: 18px;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 8px;
 }
-
 .preview-placeholder p {
   font-size: 14px;
   color: var(--text-secondary);

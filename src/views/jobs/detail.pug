@@ -1,0 +1,12 @@
+extends ../layouts/main.pug
+include ../mixins/toast.pug
+include ../mixins/back-button.pug
+
+block styles
+  link(rel="stylesheet", href="/css/pages/jobs/job-detail.css")
+
+block content
+  include ./_detail-content.pug
+
+block scripts
+  script(src="/js/core/toast.js")

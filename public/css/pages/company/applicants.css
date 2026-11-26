@@ -1,0 +1,82 @@
+.avatar-sm {
+  width: 42px;
+  height: 42px;
+  font-size: 16px;
+}
+.avatar-md {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+.applicant-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.applicant-card-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-main);
+}
+.applicant-card-email {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.applicant-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+}
+
+.applicant-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.applicant-preview-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.applicant-preview-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.applicant-preview-email {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.applicant-preview-status {
+  margin-top: 6px;
+}
+.applicant-preview-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.applicant-info-box {
+  background: var(--bg-body);
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+.applicant-info-box h4 {
+  font-size: 14px;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+.applicant-info-box p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}

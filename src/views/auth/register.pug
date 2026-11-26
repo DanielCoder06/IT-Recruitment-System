@@ -1,14 +1,16 @@
 extends ../layouts/main.pug
 
 block styles
-  link(rel="stylesheet", href="/css/form.css")
+  link(rel="stylesheet", href="/css/components/form.css")
+  link(rel="stylesheet", href="/css/pages/auth/auth.css")
 
 block content
-  .form-container
-    h2 Đăng ký tài khoản 
+  .auth-card
+    h2.auth-title Đăng ký tài khoản
+    p.auth-subtitle Tạo tài khoản để kết nối cơ hội nghề nghiệp IT
 
     if error 
-      p(style="color: var(--danger); background: var(--danger-bg); padding: 10px; border-radius: 6px; margin-bottom: 16px; text-align: center; font-size: 14px;")= error
+      .auth-error= error
 
     form(action="/auth/register" method="POST")
       .form-group 
@@ -25,4 +27,8 @@ block content
         select(name="role")
           option(value="CANDIDATE") Ứng viên (Tìm việc làm IT)
           option(value="COMPANY") Nhà tuyển dụng (Đăng tin tuyển dụng)
-      button.btn.btn-primary(type="submit") Đăng ký ngay
+      button.btn.btn-primary.btn-block(type="submit") Đăng ký ngay
+
+    p.auth-footer-text
+      | Đã có tài khoản? 
+      a(href="/auth/login") Đăng nhập

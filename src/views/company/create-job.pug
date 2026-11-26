@@ -1,6 +1,9 @@
 extends ./layout.pug
 include ../mixins/back-button.pug
 
+block styles
+  link(rel="stylesheet", href="/css/components/form.css")
+
 block content
   +backButton('/company/jobs', 'Quay lại danh sách')
   .page-header
@@ -9,7 +12,7 @@ block content
       p.page-subtitle Điền đầy đủ thông tin công việc để thu hút ứng viên IT phù hợp
 
   .form-wrapper
-    form(action="/company/jobs/create" method="POST")
+    form#jobForm(action="/company/jobs/create" method="POST")
       .form-group
         label Tiêu đề công việc (*)
         input(type="text" name="title" required placeholder="VD: Tuyển Backend Developer Node.js")
@@ -32,10 +35,8 @@ block content
       
       .form-actions
         button.btn.btn-primary(type="submit") Đăng tuyển dụng
-        a.btn.btn-cancel(href="/company/jobs") Hủy
+        a#btn-cancel.btn.btn-cancel(href="/company/jobs") Hủy
 
+block scripts
   script(src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js")
-  script.
-    ClassicEditor
-      .create(document.querySelector('#editor'))
-      .catch(error => console.error(error));
+  script(src="/js/pages/company/job-form.js")

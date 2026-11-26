@@ -1,77 +1,11 @@
 extends ./layout.pug
 
 block styles
-  link(rel="stylesheet", href="/css/candidate/job-search.css")
+  link(rel="stylesheet", href="/css/components/split-view.css")
+  link(rel="stylesheet", href="/css/pages/jobs/job-list.css")
 
 block content
-  .page-header
-    div
-      h1.page-title Cơ hội việc làm IT
-      p.page-subtitle Tìm thấy #{jobs.length} vị trí đang tuyển dụng
-
-  if jobs.length === 0
-    .empty-state
-      | Hiện tại chưa có công việc nào đang tuyển. Vui lòng quay lại sau!
-  else 
-    .split-container
-      .split-master
-        .split-filter-box
-          input#jobFilterInput(type="text" placeholder="Lọc nhanh theo vị trí, công ty, kỹ năng...")
-
-        each job, index in jobs
-          .master-card.job-item(
-            data-index=index
-            data-search=`${job.title} ${job.company.fullName} ${job.skills.join(' ')}`.toLowerCase()
-          )
-            .job-item-header
-              a.job-item-title(href=`/jobs/${job.id}`)= job.title
-            .job-item-company= job.company.fullName
-            .job-item-meta
-              span.job-item-salary= job.salary
-              span.job-item-location= job.location || 'Toàn quốc'
-            .job-item-tags
-              each skill in job.skills.slice(0, 4)
-                span.skill-tag.skill-tag-sm= skill
-
-        #filterEmptyMsg.filter-empty-msg
-          | Không tìm thấy công việc phù hợp với từ khóa của bạn.
-
-      .split-detail
-        #emptyPreviewPlaceholder.preview-placeholder
-            svg(xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24")
-              path(stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z")
-            h3 Chọn một công việc để xem chi tiết
-            p Nhấp vào bất kỳ vị trí tuyển dụng nào ở danh sách bên trái để xem mô tả công việc, yêu cầu kỹ năng và ứng tuyển ngay.
-        each job, index in jobs
-          .job-preview-pane(data-index=index)
-            .preview-header
-              .preview-info
-                h2.preview-title= job.title
-                .preview-meta
-                  span
-                    strong Công ty: 
-                    | #{job.company.fullName}
-                  span
-                    strong Địa điểm: 
-                    | #{job.location || 'Đang cập nhật'}
-                  span.preview-salary= job.salary
-              .preview-actions
-                a.btn.btn-outline.btn-sm(href=`/jobs/${job.id}`) Mở trang chi tiết
-                if user && user.role === 'CANDIDATE'
-                  form(action=`/jobs/${job.id}/apply` method="POST")
-                    button.btn.btn-primary(type="submit") Ứng tuyển ngay
-                else if !user
-                  a.btn.btn-primary(href="/auth/login") Đăng nhập để ứng tuyển
-
-            .preview-section
-              h4.preview-section-label Kỹ năng yêu cầu
-              .preview-skills
-                each skill in job.skills
-                  span.skill-tag= skill
-
-            div
-              h4.preview-section-title Mô tả công việc
-              .job-description.preview-description!= job.description
+  include ../jobs/_search-content.pug
 
 block scripts
-  script(src="/js/candidate/job-search.js")
+  script(src="/js/components/split-view.js")

@@ -1,0 +1,41 @@
+if success === 'applied'
+  +toast('Ứng tuyển thành công! Nhà tuyển dụng sẽ sớm liên hệ với bạn.', 'success')
+else if error === 'already_applied'
+  +toast('Bạn đã ứng tuyển vào công việc này rồi!', 'error')
+
++backButton('/jobs', 'Quay lại danh sách việc làm')
+
+.card.job-detail-wrapper
+  .job-detail-header
+    div
+      h1.job-detail-title= job.title
+      .job-detail-meta
+        span 
+          strong Công ty: 
+          | #{job.company.fullName}
+        span 
+          strong Địa điểm: 
+          | #{job.location || 'Đang cập nhật'}
+      .job-detail-salary-lg= job.salary
+  
+  .job-detail-section
+    h4.job-detail-section-label Kỹ năng yêu cầu
+    .job-detail-skills
+      each skill in job.skills
+        span.skill-tag= skill
+  
+  .job-detail-section
+    h3.job-detail-section-title Mô tả công việc
+    .job-description.job-detail-body!= job.description
+      
+  .job-detail-footer
+    if user && user.role === 'CANDIDATE'
+      if hasApplied
+        button.btn.btn-cancel.btn-applied-disabled(type='button' disabled) Đã ứng tuyển công việc này
+      else  
+        form(action=`/jobs/${job.id}/apply` method="POST")
+          button.btn.btn-primary.btn-apply-lg(type='submit') Ứng tuyển ngay
+    else if user
+      p.role-notice-text Bạn đang đăng nhập với vai trò #{user.role}. Chỉ tài khoản Ứng viên mới có thể ứng tuyển.
+    else 
+      a.btn.btn-primary.btn-apply-lg(href=`/auth/login?redirect=/jobs/${job.id}`) Đăng nhập tài khoản Ứng viên để ứng tuyển

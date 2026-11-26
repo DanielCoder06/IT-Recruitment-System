@@ -1,0 +1,60 @@
+.job-title-link {
+  color: var(--text-main);
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.job-title-link:hover {
+  color: var(--primary);
+}
+.salary-cell {
+  font-weight: 600;
+  color: var(--primary);
+}
+.empty-table-cell {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+}
+
+.job-total-candidate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  border-radius: 50%;
+  border: 1px solid var(--primary-border);
+}
+
+.action-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.action-links a {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.action-links a:hover {
+  text-decoration: underline;
+}
+.action-links .link-edit {
+  color: var(--warning-text);
+}
+.delete-form {
+  display: inline;
+}
+.btn-link-danger {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-link-danger:hover {
+  text-decoration: underline;
+}

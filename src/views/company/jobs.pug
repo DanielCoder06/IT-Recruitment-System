@@ -1,6 +1,9 @@
 extends ./layout.pug
 include ../mixins/toast.pug
 
+block styles
+  link(rel="stylesheet", href="/css/pages/company/jobs.css")
+
 block content   
   if success 
     - const msg = success === 'updated' ? 'Cập nhật bài đăng thành công!' : 'Xóa bài đăng thành công!'
@@ -24,27 +27,27 @@ block content
       tbody 
         if jobs.length === 0
           tr
-            td(colspan="5" style="text-align: center; padding: 40px; color: var(--text-muted);")
+            td.empty-table-cell(colspan="5")
               | Bạn chưa có bài đăng tuyển dụng nào. Hãy bấm "Đăng bài mới" để bắt đầu!
         else 
           each job in jobs
             tr 
               td
-                a(href=`/company/jobs/${job.id}` style="font-weight: 600; color: var(--text-main);")= job.title
-              td(style="font-weight: 600; color: var(--primary);")= job.salary
-              td(style="color: var(--text-secondary);")= job.createdAt.toLocaleDateString('vi-VN')
+                a.job-title-link(href=`/company/jobs/${job.id}`)= job.title
+              td.salary-cell= job.salary
+              td.text-muted= job.createdAt.toLocaleDateString('vi-VN')
               td 
                 if job.status === 'PUBLISHED'
                   span.badge.badge-accepted Đang tuyển 
                 else
                   span.badge.badge-pending Bản nháp
               td
-                div(style="display: flex; gap: 12px; align-items: center;")
-                  a(href=`/company/jobs/${job.id}` style="font-size: 13.5px; font-weight: 600;") Xem
-                  a(href=`/company/jobs/${job.id}/edit` style="font-size: 13.5px; font-weight: 600; color: var(--warning-text);") Sửa
-                  form.delete-form(action=`/company/jobs/${job.id}/delete` method="POST" style="display: inline;")
-                    button(type="submit" style="background: none; border: none; color: var(--danger); font-size: 13.5px; font-weight: 600; cursor: pointer;") Xóa
+                .action-links
+                  a(href=`/company/jobs/${job.id}`) Xem
+                  a.link-edit(href=`/company/jobs/${job.id}/edit`) Sửa
+                  form.delete-form(action=`/company/jobs/${job.id}/delete` method="POST")
+                    button.btn-link-danger(type="submit") Xóa
 
 block scripts
-  script(src="/js/jobs.js")
-  script(src="/js/toast.js")
+  script(src="/js/core/toast.js")
+  script(src="/js/pages/company/job-list.js")

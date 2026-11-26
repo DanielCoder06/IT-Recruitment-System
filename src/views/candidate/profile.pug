@@ -2,7 +2,7 @@ extends ./layout.pug
 include ../mixins/toast.pug
 
 block styles 
-  link(rel="stylesheet", href="/css/candidate/candidate-profile.css")
+  link(rel="stylesheet", href="/css/pages/candidate/profile.css")
 
 block content
   if success === 'updated'
@@ -30,7 +30,7 @@ block content
 
     .profile-main
       h3.section-title Học vấn
-      .edu-info(style="margin-bottom: 28px;")
+      .edu-info
         p 
           strong Trường học:
           span= candidate.school || 'Chưa cập nhật'
@@ -39,12 +39,12 @@ block content
           span= candidate.major || 'Chưa cập nhật'
       
       h3.section-title Kỹ năng chuyên môn
-      .skills-box(style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;")
+      .skills-box
         if candidate.skills && candidate.skills.length > 0
           each skill in candidate.skills
             span.skill-tag= skill
         else
-          p(style="color: var(--text-muted); font-size: 14px;") Bạn chưa cập nhật kỹ năng nào.
+          p.empty-text Bạn chưa cập nhật kỹ năng nào.
             
       h3.section-title Dự án cá nhân 
       if candidate.projects && candidate.projects.length > 0
@@ -54,23 +54,28 @@ block content
               .project-card-header
                 h4.project-card-title= proj.title
                 if proj.repoUrl
-                  a.repo-link(href=proj.repoUrl target="_blank") Github
+                  a.repo-link(href=proj.repoUrl target="_blank") GitHub
               if proj.timeRange
                 span.project-time= proj.timeRange 
               if proj.techStack
                 p.project-tech
                   strong Công nghệ sử dụng: 
-                    | #{proj.techStack}
+                  | #{proj.techStack}
               if proj.description
                 p.project-desc= proj.description
       else 
-        p.empty-text Bạn chưa cập nhật dự án cá nhân nào.                              
+        p.empty-text Bạn chưa cập nhật dự án cá nhân nào.
+
+      h3.section-title Chứng chỉ
+      if candidate.certificates && candidate.certificates.length > 0
+        ul.cert-list
+          each cert in candidate.certificates
+            li= cert
+      else
+        p.empty-text Bạn chưa cập nhật chứng chỉ nào.
 
       h3.section-title Giới thiệu bản thân
       if candidate.bio
-        .job-description(style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.7;")!= candidate.bio
+        .job-description.bio-content!= candidate.bio
       else
-        p(style="color: var(--text-muted); font-size: 14px;") Bạn chưa viết giới thiệu bản thân.
-
-block scripts
-  script(src="/js/toast.js")
+        p.empty-text Bạn chưa viết giới thiệu bản thân.

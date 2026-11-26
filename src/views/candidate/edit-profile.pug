@@ -2,7 +2,8 @@ extends ./layout.pug
 include ../mixins/back-button.pug
 
 block styles
-  link(rel="stylesheet", href="/css/candidate/profile.css")
+  link(rel="stylesheet", href="/css/components/form.css")
+  link(rel="stylesheet", href="/css/pages/candidate/profile.css")
 
 block content 
   +backButton('/candidate/profile', 'Quay lại hồ sơ')
@@ -41,8 +42,8 @@ block content
         input(type="text" name="skills" value=candidate.skills && candidate.skills.length > 0 ? candidate.skills.join(', ') : '' placeholder="VD: React, Node.js, PostgreSQL")
       
       .form-group
-        label Chứng chỉ (Cách nhau bằng dấu phẩy hoặc xuống dòng)
-        textarea(name="certificates" rows="3" placeholder="VD: TOEIC 800 (IIG - 2024), AWS Cloud Practitioner")= candidate.certificates && candidate.certificates.length > 0 ? candidate.certificates.join('\n') : ''
+        label Chứng chỉ (Mỗi chứng chỉ một dòng hoặc cách nhau bằng dấu phẩy)
+        textarea(name="certificates" rows="3" placeholder="VD: TOEIC 800 (IIG - 2024)")= candidate.certificates && candidate.certificates.length > 0 ? candidate.certificates.join('\n') : ''
 
       .form-group
         .project-edit-header
@@ -82,4 +83,4 @@ block content
 
 block scripts
   script(src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js")
-  script(src="/js/candidate/edit-profile.js")
+  script(src="/js/pages/candidate/edit-profile.js")

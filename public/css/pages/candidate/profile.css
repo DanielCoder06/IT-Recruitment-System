@@ -1,49 +1,8 @@
-/* =========================================
-   TRANG HỒ SƠ ỨNG VIÊN (PROFILE & EDIT)
-   ========================================= */
-.page-header-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 25px;
-}
-
-.profile-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.profile-topbar .page-title {
-  margin-bottom: 0;
-}
-
-.form-edit {
-  background: var(--primary);
-  color: #ffffff;
-  padding: 10px 20px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 15px;
-  transition: background-color 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.form-edit:hover {
-  background: var(--primary-hover);
-}
-
-/* Bố cục 2 cột (Sidebar trái - Nội dung chính phải) */
 .profile-container {
   display: flex;
   gap: 30px;
   align-items: flex-start;
 }
-
 .profile-sidebar {
   flex: 0 0 320px;
   background: var(--bg-surface);
@@ -53,7 +12,6 @@
   border: 1px solid var(--border-color);
   text-align: center;
 }
-
 .avatar-large {
   width: 100px;
   height: 100px;
@@ -67,30 +25,25 @@
   justify-content: center;
   margin: 0 auto 15px auto;
 }
-
 .profile-sidebar h2 {
   font-size: 22px;
   color: var(--text-main);
   margin-bottom: 5px;
 }
-
 .profile-sidebar .email {
   color: var(--text-muted);
   font-size: 14px;
   margin-bottom: 20px;
 }
-
 .divider {
   border: none;
   border-top: 1px solid var(--border-color);
   margin: 20px 0;
 }
-
 .contact-item {
   text-align: left;
   margin-bottom: 15px;
 }
-
 .contact-item strong {
   display: block;
   color: var(--text-secondary);
@@ -99,14 +52,12 @@
   letter-spacing: 0.5px;
   margin-bottom: 4px;
 }
-
 .contact-item span {
   color: var(--text-main);
   font-weight: 500;
   font-size: 15px;
 }
 
-/* Cột nội dung chính */
 .profile-main {
   flex: 1;
   background: var(--bg-surface);
@@ -115,7 +66,6 @@
   box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-color);
 }
-
 .section-title {
   font-size: 18px;
   color: var(--text-main);
@@ -123,56 +73,41 @@
   padding-bottom: 10px;
   border-bottom: 2px solid var(--bg-body);
 }
-
 .edu-info {
   margin-bottom: 28px;
 }
-
 .edu-info p {
   font-size: 15px;
   color: var(--text-secondary);
   margin-bottom: 10px;
 }
-
 .edu-info strong {
   color: var(--text-main);
   display: inline-block;
   width: 110px;
 }
-
 .skills-box {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 28px;
 }
-
 .bio-content {
   font-size: 14.5px;
   color: var(--text-secondary);
   line-height: 1.7;
 }
 
-.empty-text {
-  color: var(--text-muted);
-  font-size: 14px;
-  margin-bottom: 28px;
-}
-
-/* =========================================
-   DỰ ÁN CÁ NHÂN & CHỨNG CHỈ (PROFILE & EDIT)
-   ========================================= */
+/* Projects & Certificates */
 .project-edit-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
 }
-
 .project-edit-header label {
   margin-bottom: 0;
 }
-
 .project-edit-card {
   background: var(--bg-body);
   border: 1px solid var(--border-color);
@@ -180,7 +115,6 @@
   padding: 20px;
   margin-bottom: 16px;
 }
-
 .project-desc-group {
   margin-bottom: 12px;
 }
@@ -191,7 +125,6 @@
   gap: 16px;
   margin-bottom: 32px;
 }
-
 .project-card {
   background: var(--bg-body);
   border: 1px solid var(--border-color);
@@ -204,26 +137,22 @@
     border-color 0.2s ease,
     transform 0.2s ease;
 }
-
 .project-card:hover {
   border-color: var(--primary);
   transform: translateY(-2px);
 }
-
 .project-card-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 10px;
 }
-
 .project-card-title {
   font-size: 16px;
   font-weight: 700;
   color: var(--text-main);
   margin: 0;
 }
-
 .repo-link {
   font-size: 12.5px;
   font-weight: 600;
@@ -234,22 +163,18 @@
   border-radius: 999px;
   flex-shrink: 0;
 }
-
 .repo-link:hover {
   background: var(--primary);
   color: #ffffff;
 }
-
 .project-time {
   font-size: 12.5px;
   color: var(--text-muted);
 }
-
 .project-tech {
   font-size: 13.5px;
   color: var(--text-secondary);
 }
-
 .project-desc {
   font-size: 14px;
   color: var(--text-secondary);
@@ -267,17 +192,10 @@
   font-size: 14.5px;
 }
 
-.form-actions {
-  margin-top: 30px;
-  display: flex;
-  gap: 15px;
-}
-
 @media (max-width: 768px) {
   .profile-container {
     flex-direction: column;
   }
-
   .profile-sidebar {
     width: 100%;
     flex: none;

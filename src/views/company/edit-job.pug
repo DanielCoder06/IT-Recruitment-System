@@ -1,13 +1,16 @@
 extends ./layout.pug
 include ../mixins/back-button.pug
 
+block styles
+  link(rel="stylesheet", href="/css/components/form.css")
+
 block content
   +backButton('/company/jobs', 'Quay lại danh sách')
   .page-header
     h1.page-title Chỉnh sửa bài đăng
   
   .form-wrapper
-    form#editForm(action=`/company/jobs/${job.id}/edit` method="POST")
+    form#jobForm(action=`/company/jobs/${job.id}/edit` method="POST")
       .form-group
         label Tiêu đề công việc (*)
         input(type="text" name="title" required value=job.title)
@@ -29,5 +32,6 @@ block content
         button.btn.btn-primary(type="submit") Cập nhật bài đăng 
         a#btn-cancel.btn.btn-cancel(href="/company/jobs") Hủy
 
+block scripts
   script(src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js")
-  script(src="/js/edit-job.js")
+  script(src="/js/pages/company/job-form.js")

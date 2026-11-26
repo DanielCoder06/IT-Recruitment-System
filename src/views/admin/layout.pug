@@ -4,7 +4,11 @@ html(lang="vi")
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title= title
-    link(rel="stylesheet", href="/css/base.css")
+    link(rel="stylesheet", href="/css/core/variables.css")
+    link(rel="stylesheet", href="/css/core/base.css")
+    link(rel="stylesheet", href="/css/core/layout.css")
+    link(rel="stylesheet", href="/css/components/toast.css")
+    block styles
   body.theme-admin
     .app-shell
       header.app-topbar
@@ -30,6 +34,8 @@ html(lang="vi")
               a.disabled-link(href="javascript:void(0)")
                 span Thống kê hệ thống
                 span.badge-soon Sắp có
-          
         main.app-main
           block content
+
+    block scripts
+      script(src="/js/core/toast.js")

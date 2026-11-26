@@ -1,10 +1,11 @@
 import { Request, Response } from "express";
 import { prisma } from "../configs/prisma.client";
-import { error } from "node:console";
 
 export class JobController {
   static async getJobList(req: Request, res: Response) {
     try {
+      const currentUser = req.user || res.locals.user;
+
       const jobs = await prisma.job.findMany({
         where: { status: "PUBLISHED" }, // Chỉ lấy bài đang tuyển
         orderBy: { createdAt: "desc" },
@@ -13,10 +14,15 @@ export class JobController {
         },
       });
 
+      const viewName =
+        currentUser?.role === "CANDIDATE"
+          ? "candidate/job-search"
+          : "jobs/search";
+
       // Render giao diện
-      res.render("candidate/job-search", {
+      res.render(viewName, {
         title: "Tìm việc làm IT",
-        user: req.user,
+        user: currentUser,
         jobs: jobs,
       });
     } catch (error: any) {
@@ -35,7 +41,7 @@ export class JobController {
       res.setHeader("Expires", "0");
 
       const id = req.params.id as string;
-      const user = res.locals.user;
+      const currentUser = req.user || res.locals.user;
 
       const job = await prisma.job.findUnique({
         where: { id: id },
@@ -49,17 +55,23 @@ export class JobController {
       }
 
       let hasApplied = false;
-      if (user && user.role === "CANDIDATE") {
+      if (currentUser && currentUser.role === "CANDIDATE") {
         const existingApp = await prisma.application.findUnique({
           where: {
-            jobId_candidateId: { jobId: id, candidateId: user.id },
+            jobId_candidateId: { jobId: id, candidateId: currentUser.id },
           },
         });
         if (existingApp) hasApplied = true;
       }
-      res.render("candidate/job-detail", {
+
+      const viewName =
+        currentUser?.role === "CANDIDATE"
+          ? "candidate/job-detail"
+          : "jobs/detail";
+
+      res.render(viewName, {
         title: job.title,
-        user: res.locals.user,
+        user: currentUser,
         job: job,
         hasApplied: hasApplied,
         success: req.query.success,
@@ -73,7 +85,7 @@ export class JobController {
   static async postApplyJob(req: Request, res: Response) {
     const jobId = req.params.id as string;
     try {
-      const candidateId = req.user?.id; // get id from token
+      const candidateId = req.user?.id || res.locals.user?.id;
 
       if (!candidateId) {
         return res.redirect("/auth/login");

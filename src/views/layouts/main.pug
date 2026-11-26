@@ -4,15 +4,15 @@ html(lang="vi")
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title= title || 'Hệ thống Tuyển dụng IT'
-    link(rel="stylesheet", href="/css/base.css")
-    link(rel="stylesheet", href="/css/navbar.css")
+    link(rel="stylesheet", href="/css/core/variables.css")
+    link(rel="stylesheet", href="/css/core/base.css")
+    link(rel="stylesheet", href="/css/core/layout.css")
+    link(rel="stylesheet", href="/css/components/toast.css")
     block styles
-      
-  body
+  body(class=bodyClass || '')
     header.navbar
       .logo
         a(href="/") IT-Recruitment
-      
       nav.menu 
         a(href="/" class=(currentPath === '/' ? 'active' : '')) Trang chủ
         a(href="/jobs" class=(currentPath && currentPath.startsWith('/jobs') ? 'active' : '')) Việc làm IT
@@ -26,10 +26,13 @@ html(lang="vi")
           a.btn-logout(href="/auth/logout") Đăng xuất
         else
           a(href="/auth/login" class=(currentPath === '/auth/login' ? 'active' : '')) Đăng nhập 
-          a.nav-btn-register(href="/auth/register" class=(currentPath === '/auth/register' ? 'active' : '')) Đăng ký
+          a.btn.btn-primary.btn-sm(href="/auth/register" class=(currentPath === '/auth/register' ? 'active' : '')) Đăng ký
 
     main.container
       block content
 
     footer.footer 
       p © 2026 Hệ thống Tuyển dụng IT.
+
+    block scripts
+      script(src="/js/core/toast.js")

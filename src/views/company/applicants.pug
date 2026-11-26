@@ -1,6 +1,10 @@
 extends ./layout.pug
 include ../mixins/back-button.pug
 
+block styles
+  link(rel="stylesheet", href="/css/components/split-view.css")
+  link(rel="stylesheet", href="/css/pages/company/applicants.css")
+
 block content 
   +backButton('/company/applications', 'Quay lại danh sách quản lý')
   .page-header
@@ -13,17 +17,16 @@ block content
       | Chưa có ứng viên nào nộp đơn vào vị trí này.
   else
     .split-container
-      //- CỘT TRÁI: DANH SÁCH ỨNG VIÊN
       .split-master
         each app, index in applications
-          .master-card.applicant-item(class=(index === 0 ? 'active' : '') data-index=index)
-            div(style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;")
-              .avatar-circle(style="width: 42px; height: 42px; font-size: 16px;")= app.candidate.fullName.charAt(0).toUpperCase()
+          .master-card.split-card(class=(index === 0 ? 'active' : '') data-index=index data-href=`/company/applications/${app.id}`)
+            .applicant-card-top
+              .avatar-circle.avatar-sm= app.candidate.fullName.charAt(0).toUpperCase()
               div
-                div(style="font-weight: 700; font-size: 15px; color: var(--text-main);")= app.candidate.fullName
-                div(style="font-size: 13px; color: var(--text-secondary);")= app.candidate.email
-            div(style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px;")
-              span(style="color: var(--text-muted);") Nộp ngày: #{app.createdAt.toLocaleDateString('vi-VN')}
+                .applicant-card-name= app.candidate.fullName
+                .applicant-card-email= app.candidate.email
+            .applicant-card-bottom
+              span.text-muted Nộp ngày: #{app.createdAt.toLocaleDateString('vi-VN')}
               if app.status === 'PENDING'
                 span.badge.badge-pending Chờ duyệt
               else if app.status === 'ACCEPTED'
@@ -31,17 +34,16 @@ block content
               else
                 span.badge.badge-rejected Đã từ chối
 
-      //- CỘT PHẢI: CHI TIẾT & DUYỆT NHANH
       .split-detail
         each app, index in applications
-          .applicant-preview-pane(data-index=index style=(index === 0 ? 'display: block;' : 'display: none;'))
-            div(style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;")
-              div(style="display: flex; align-items: center; gap: 16px;")
-                .avatar-circle(style="width: 64px; height: 64px; font-size: 24px;")= app.candidate.fullName.charAt(0).toUpperCase()
+          .split-pane(class=(index === 0 ? 'active' : '') data-index=index)
+            .applicant-preview-header
+              .applicant-preview-profile
+                .avatar-circle.avatar-md= app.candidate.fullName.charAt(0).toUpperCase()
                 div
-                  h2(style="font-size: 20px; font-weight: 700; color: var(--text-main);")= app.candidate.fullName
-                  p(style="color: var(--text-secondary); font-size: 14px;")= app.candidate.email
-                  div(style="margin-top: 6px;")
+                  h2.applicant-preview-name= app.candidate.fullName
+                  p.applicant-preview-email= app.candidate.email
+                  .applicant-preview-status
                     if app.status === 'PENDING'
                       span.badge.badge-pending Đang chờ duyệt
                     else if app.status === 'ACCEPTED'
@@ -49,42 +51,24 @@ block content
                     else
                       span.badge.badge-rejected Đã từ chối
 
-              div(style="display: flex; gap: 10px; align-items: center;")
+              .applicant-preview-actions
                 a.btn.btn-outline.btn-sm(href=`/company/applications/${app.id}`) Xem chi tiết đầy đủ
                 if app.status === 'PENDING'
                   form(action=`/company/applications/${app.id}/status` method="POST")
                     input(type="hidden" name="status" value="ACCEPTED")
-                    button.btn.btn-sm(type="submit" style="background: var(--success); color: #fff;") Chấp nhận
+                    button.btn.btn-success.btn-sm(type="submit") Chấp nhận
                   form(action=`/company/applications/${app.id}/status` method="POST")
                     input(type="hidden" name="status" value="REJECTED")
                     button.btn.btn-danger.btn-sm(type="submit") Từ chối
 
-            div(style="background: var(--bg-body); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-color);")
-              h4(style="font-size: 14px; color: var(--text-main); margin-bottom: 8px;") Thông tin ứng tuyển
-              p(style="font-size: 14px; color: var(--text-secondary); margin-bottom: 6px;")
+            .applicant-info-box
+              h4 Thông tin ứng tuyển
+              p
                 strong Vị trí ứng tuyển: 
                 | #{job.title}
-              p(style="font-size: 14px; color: var(--text-secondary);")
+              p
                 strong Ngày gửi hồ sơ: 
                 | #{app.createdAt.toLocaleDateString('vi-VN')}
 
 block scripts
-  script.
-    document.addEventListener('DOMContentLoaded', () => {
-      const cards = document.querySelectorAll('.applicant-item');
-      const panes = document.querySelectorAll('.applicant-preview-pane');
-      cards.forEach(card => {
-        card.addEventListener('click', () => {
-          if (window.innerWidth <= 992) {
-            window.location.href = card.querySelector('a')?.href || '#';
-            return;
-          }
-          const idx = card.dataset.index;
-          cards.forEach(c => c.classList.remove('active'));
-          card.classList.add('active');
-          panes.forEach(p => {
-            p.style.display = p.dataset.index === idx ? 'block' : 'none';
-          });
-        });
-      });
-    });
+  script(src="/js/components/split-view.js")

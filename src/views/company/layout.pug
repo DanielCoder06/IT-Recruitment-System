@@ -4,7 +4,10 @@ html(lang="vi")
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title= title
-    link(rel="stylesheet", href="/css/base.css")
+    link(rel="stylesheet", href="/css/core/variables.css")
+    link(rel="stylesheet", href="/css/core/base.css")
+    link(rel="stylesheet", href="/css/core/layout.css")
+    link(rel="stylesheet", href="/css/components/toast.css")
     block styles
   body.theme-company
     .app-shell
@@ -29,11 +32,11 @@ html(lang="vi")
             li 
               a(href="/company/applications" class=(currentPath && (currentPath.startsWith('/company/applications') || currentPath.includes('/applicants')) ? 'active' : '')) Quản lý đơn ứng tuyển
             li 
-              a.disabled-link(href="javascript:void(0)" title="Tính năng đang phát triển")
+              a.disabled-link(href="javascript:void(0)")
                 span Hồ sơ công ty
                 span.badge-soon Sắp có
-
         main.app-main
           block content
           
     block scripts
+      script(src="/js/core/toast.js")

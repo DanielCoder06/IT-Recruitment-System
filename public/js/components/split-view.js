@@ -1,31 +1,29 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const cards = document.querySelectorAll(".job-item");
-  const panes = document.querySelectorAll(".job-preview-pane");
+  const cards = document.querySelectorAll(".split-card");
+  const panes = document.querySelectorAll(".split-pane");
   const placeholder = document.getElementById("emptyPreviewPlaceholder");
-  const filterInput = document.getElementById("jobFilterInput");
+  const filterInput = document.getElementById("splitFilterInput");
   const emptyFilterMsg = document.getElementById("filterEmptyMsg");
 
   cards.forEach((card) => {
     card.addEventListener("click", (e) => {
-      if (window.innerWidth <= 992) return;
+      if (window.innerWidth <= 992) {
+        if (card.dataset.href) {
+          window.location.href = card.dataset.href;
+        }
+        return;
+      }
 
       e.preventDefault();
       const targetIndex = card.dataset.index;
 
-      // Ẩn màn hình chờ khi đã chọn job
-      if (placeholder) {
-        placeholder.style.display = "none";
-      }
+      if (placeholder) placeholder.style.display = "none";
 
       cards.forEach((c) => c.classList.remove("active"));
       card.classList.add("active");
 
       panes.forEach((pane) => {
-        if (pane.dataset.index === targetIndex) {
-          pane.classList.add("active");
-        } else {
-          pane.classList.remove("active");
-        }
+        pane.classList.toggle("active", pane.dataset.index === targetIndex);
       });
     });
   });
@@ -38,7 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
       cards.forEach((card) => {
         const searchData = card.dataset.search || "";
         const isMatch = searchData.includes(keyword);
-
         card.style.display = isMatch ? "block" : "none";
         if (isMatch) visibleCount++;
       });

@@ -1,0 +1,11 @@
+extends ../layouts/main.pug
+
+block styles
+  link(rel="stylesheet", href="/css/components/split-view.css")
+  link(rel="stylesheet", href="/css/pages/jobs/job-list.css")
+
+block content
+  include ./_search-content.pug
+
+block scripts
+  script(src="/js/components/split-view.js")

@@ -1,11 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Khởi tạo CKEditor cho phần giới thiệu bản thân
   const editorEl = document.querySelector("#editor");
   if (editorEl && typeof ClassicEditor !== "undefined") {
     ClassicEditor.create(editorEl).catch((error) => console.error(error));
   }
 
-  // 2. Xử lý Thêm / Xóa khối Dự án cá nhân
   const addProjectBtn = document.getElementById("addProjectBtn");
   const projectsContainer = document.getElementById("projectsContainer");
 
@@ -41,19 +39,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (addProjectBtn && projectsContainer) {
     addProjectBtn.addEventListener("click", () => {
-      projectsContainer.insertAdjacentHTML(
-        "beforeend",
-        createProjectCardHTML(),
-      );
+      projectsContainer.insertAdjacentHTML("beforeend", createProjectCardHTML());
     });
 
-    // Dùng Event Delegation để bắt sự kiện Xóa cho cả dự án có sẵn lẫn dự án vừa thêm
     projectsContainer.addEventListener("click", (e) => {
       if (e.target.classList.contains("remove-project-btn")) {
-        const card = e.target.closest(".project-edit-card");
-        if (card) {
-          card.remove();
-        }
+        e.target.closest(".project-edit-card")?.remove();
       }
     });
   }

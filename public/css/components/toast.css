@@ -1,0 +1,32 @@
+.toast-message {
+  position: fixed;
+  top: 78px;
+  right: 28px;
+  z-index: 9999;
+  background-color: #ffffff;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform: translateX(130%);
+  opacity: 0;
+}
+
+.toast-message.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+.toast-success {
+  border-left: 4px solid var(--success);
+  color: var(--success-text);
+}
+.toast-error {
+  border-left: 4px solid var(--danger);
+  color: var(--danger-text);
+}

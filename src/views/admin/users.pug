@@ -1,7 +1,8 @@
 extends ./layout.pug
 
 block content
-  h1.page-title Danh sách Người dùng
+  .page-header
+    h1.page-title Danh sách Người dùng
   
   .table-container
     table
@@ -14,7 +15,7 @@ block content
       tbody
         each u in users
           tr
-            td(style="font-weight: 500;")= u.fullName
+            td.text-strong= u.fullName
             td= u.email
             td
               if u.role === 'ADMIN'
@@ -23,4 +24,4 @@ block content
                 span.badge.badge-company Công ty
               else
                 span.badge.badge-candidate Ứng viên
-            td(style="color: #64748b;")= u.createdAt.toLocaleDateString('vi-VN')
+            td.text-muted= u.createdAt.toLocaleDateString('vi-VN')
