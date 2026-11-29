@@ -199,4 +199,29 @@ export class CandidateController {
       res.status(500).send("Lỗi cập nhật hồ sơ: " + error.message);
     }
   }
+
+  // Hiển thị giao diện việc đã ứng tuyển
+  static async getApplications(req: Request, res: Response) {
+    try {
+      const userId = req.user?.id;
+      if (!userId) return res.redirect("/auth/login");
+
+      const userApplication = await prisma.application.findMany({
+        where: { candidateId: userId },
+        orderBy: { createdAt: "desc" },
+        include: {
+          job: {
+            include: { company: { select: { fullName: true, email: true } } },
+          },
+        },
+      });
+
+      res.render("candidate/applications", {
+        title: "Việc đã ứng tuyển",
+        userApplication: userApplication,
+      });
+    } catch (error: any) {
+      res.status(500).send("");
+    }
+  }
 }

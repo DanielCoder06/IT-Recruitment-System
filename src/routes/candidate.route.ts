@@ -13,6 +13,6 @@ router.get("/dashboard", CandidateController.getDashboard);
 router.get("/profile", CandidateController.getProfile);
 router.get("/profile/edit", CandidateController.getEditProfile);
 router.post("/profile/edit", CandidateController.postEditProfile);
+router.get("/applications", CandidateController.getApplications);
 
 export default router;
- 

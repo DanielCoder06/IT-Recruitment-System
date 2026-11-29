@@ -1,0 +1,69 @@
+extends ./layout.pug
+include ../mixins/toast.pug
+
+block styles 
+  link(rel="stylesheet", href="/css/pages/candidate/applications.css")
+
+block content
+  if success
+    +toast(success, "success")
+
+  .page-header
+    div
+      h1.page-title Việc đã ứng tuyển
+      p.page-subtitle Theo dõi trạng thái các hồ sơ bạn đã gửi tới nhà tuyển dụng
+    a.btn.btn-primary(href="/jobs") Tìm thêm việc làm
+  
+  - const apps = userApplication || []
+  - const pendingCount = apps.filter(a => a.status === 'PENDING').length
+  - const acceptedCount = apps.filter(a => a.status === 'ACCEPTED').length
+  - const rejectedCount = apps.filter(a => a.status === 'REJECTED').length
+
+  if apps.length === 0
+    .empty-state
+      p.empty-state-msg Bạn chưa ứng tuyển công việc nào 
+      a.btn.btn-primary(href="/jobs") Khám việc làm
+  else 
+    .app-stats
+      .stat-card
+        span.stat-label Tổng đã nộp
+        strong.stat-value= apps.length 
+      .stat-card.stat-pending
+        span.stat-label Đang chờ duyệt
+        strong.stat-value= pendingCount
+      .stat-card.stat-accepted
+        span.stat-label Đã chấp nhận
+        strong.stat-value= acceptedCount
+      .stat-card.stat-rejected
+        span.stat-label Đã từ chối 
+        strong.stat-value= rejectedCount
+
+    .table-container  
+      table   
+        thead
+          tr 
+            th Vị trí tứng tuyển 
+            th Công ty
+            th Mức lương 
+            th Ngày nộp 
+            th Trạng thái 
+            th Hành động 
+        tbody 
+          each app in apps 
+            tr
+              td
+                a.job-title-link(href=`/jobs/${app.job.id}`)= app.job.title
+                .job-sub-meta= app.job.location 
+              td.text-strong= app.job.company.fullName
+              td.salary-cell= app.job.salary
+              td.text-muted= new Date(app.createdAt).toLocaleDateString('vi-VN')
+              td 
+                if app.status === 'PENDING'
+                  span.badge.badge-pending Đang chờ duyệt
+                else if app.status === 'ACCEPTED'
+                  span.badge.badge-accepted Đã chấp nhận 
+                else 
+                  span.badge.badge-rejected Đã từ chối
+              td
+                a.btn.btn-outline.btn-sm(href=`/jobs/${app.job.id}`) Xem tin
+    

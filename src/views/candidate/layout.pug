@@ -28,15 +28,18 @@ html(lang="vi")
         aside.app-sidebar
           ul.sidebar-menu
             li 
-              a(href="/candidate/dashboard" class=(currentPath === '/candidate/dashboard' ? 'active' : '')) Tổng quan
+              a(href="/candidate/dashboard" class=(currentPath === '/candidate/dashboard' ? 'active' : ''))
+                | Tổng quan
             li 
-              a(href="/jobs" class=(currentPath && currentPath.startsWith('/jobs') ? 'active' : '')) Tìm việc làm
+              a(href="/jobs" class=(currentPath && currentPath.startsWith('/jobs') ? 'active' : ''))
+                | Tìm việc làm
             li 
-              a(href="/candidate/profile" class=(currentPath && currentPath.startsWith('/candidate/profile') ? 'active' : '')) Hồ sơ cá nhân
+              a(href="/candidate/profile" class=(currentPath && currentPath.startsWith('/candidate/profile') ? 'active' : ''))
+                | Hồ sơ cá nhân
             li 
-              a.disabled-link(href="javascript:void(0)")
-                span Việc đã ứng tuyển
-                span.badge-soon Sắp có
+              a(href="/candidate/applications" class=(currentPath && currentPath.startsWith('/candidate/applications') ? 'active' : ''))
+                | Việc đã ứng tuyển
+
         main.app-main
           block content
           

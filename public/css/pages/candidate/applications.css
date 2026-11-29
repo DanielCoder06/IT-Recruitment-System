@@ -1,0 +1,100 @@
+.app-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-top: 6px solid var(--text-main);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-pending {
+  border-top-color: var(--warning);
+}
+
+.stat-accepted {
+  border-top-color: var(--success);
+}
+
+.stat-rejected {
+  border-top-color: var(--danger);
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.stat-pending .stat-value {
+  color: var(--warning-text);
+}
+
+.stat-accepted .stat-value {
+  color: var(--success-text);
+}
+
+.stat-rejected .stat-value {
+  color: var(--danger-text);
+}
+
+.job-title-link {
+  font-weight: 600;
+  color: var(--text-main);
+  display: block;
+}
+
+.job-title-link {
+  font-weight: 600;
+  color: var(--text-main);
+  display: block;
+}
+
+.job-title-link:hover {
+  color: var(--primary);
+}
+
+.job-sub-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.salary-cell {
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.empty-state-msg {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 992px) {
+  .app-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .app-stats {
+    grid-template-columns: 1fr;
+  }
+}
