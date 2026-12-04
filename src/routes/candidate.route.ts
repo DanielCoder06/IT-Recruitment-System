@@ -14,5 +14,9 @@ router.get("/profile", CandidateController.getProfile);
 router.get("/profile/edit", CandidateController.getEditProfile);
 router.post("/profile/edit", CandidateController.postEditProfile);
 router.get("/applications", CandidateController.getApplications);
+router.post(
+  "/applications/:id/withdraw",
+  CandidateController.postWithdrawApplication,
+);
 
 export default router;

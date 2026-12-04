@@ -5,8 +5,8 @@ block styles
   link(rel="stylesheet", href="/css/pages/candidate/applications.css")
 
 block content
-  if success
-    +toast(success, "success")
+  +toast(success, 'success')
+  +toast(error, 'error')
 
   .page-header
     div
@@ -22,7 +22,7 @@ block content
   if apps.length === 0
     .empty-state
       p.empty-state-msg Bạn chưa ứng tuyển công việc nào 
-      a.btn.btn-primary(href="/jobs") Khám việc làm
+      a.btn.btn-primary(href="/jobs") Khám phá việc làm
   else 
     .app-stats
       .stat-card
@@ -42,7 +42,7 @@ block content
       table   
         thead
           tr 
-            th Vị trí tứng tuyển 
+            th Vị trí ứng tuyển 
             th Công ty
             th Mức lương 
             th Ngày nộp 
@@ -65,5 +65,13 @@ block content
                 else 
                   span.badge.badge-rejected Đã từ chối
               td
-                a.btn.btn-outline.btn-sm(href=`/jobs/${app.job.id}`) Xem tin
-    
+                .app-actions
+                  a.btn.btn-outline.btn-sm(href=`/jobs/${app.job.id}`) Xem tin
+                  if app.status === 'PENDING'
+                    form.withdraw-form(action=`/candidate/applications/${app.id}/withdraw` method="POST")
+                      button.btn.btn-danger.btn-sm(type="submit")
+                        | Rút đơn
+
+block append scripts
+  script(src="/js/pages/candidate/applications.js") 
+      

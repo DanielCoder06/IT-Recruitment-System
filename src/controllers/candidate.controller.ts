@@ -219,9 +219,33 @@ export class CandidateController {
       res.render("candidate/applications", {
         title: "Việc đã ứng tuyển",
         userApplication: userApplication,
+        success: req.query.success,
+        error: req.query.error,
       });
     } catch (error: any) {
       res.status(500).send("");
+    }
+  }
+
+  // Xử lý rút đơn ứng tuyển,
+  static async postWithdrawApplication(req: Request, res: Response) {
+    try {
+      const userId = req.user?.id;
+      if (!userId) return res.redirect("/auth/login");
+
+      const applicationId = req.params.id as string;
+      const result = await prisma.application.deleteMany({
+        where: { id: applicationId, candidateId: userId, status: "PENDING" },
+      });
+
+      if (result.count === 0) {
+        const errorMsg = encodeURIComponent("Không thể thu hồi đơn ứng tuyển");
+        return res.redirect(`/candididate/applications?error=${errorMsg}`);
+      }
+      const successMsg = encodeURIComponent("Rút đơn ứng tuyển thành công");
+      return res.redirect(`/candidate/applications?success=${successMsg}`);
+    } catch (error: any) {
+      return res.status(500).send("Lỗi rút đơn " + error.message);
     }
   }
 }
