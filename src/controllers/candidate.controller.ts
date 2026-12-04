@@ -218,12 +218,13 @@ export class CandidateController {
 
       res.render("candidate/applications", {
         title: "Việc đã ứng tuyển",
+        user: req.user,
         userApplication: userApplication,
         success: req.query.success,
         error: req.query.error,
       });
     } catch (error: any) {
-      res.status(500).send("");
+      res.status(500).send("Lỗi tải danh sách ứng tuyển: " + error.message);
     }
   }
 
@@ -239,11 +240,10 @@ export class CandidateController {
       });
 
       if (result.count === 0) {
-        const errorMsg = encodeURIComponent("Không thể thu hồi đơn ứng tuyển");
-        return res.redirect(`/candididate/applications?error=${errorMsg}`);
+        return res.redirect("/candidate/applications?error=cannot_withdraw");
       }
-      const successMsg = encodeURIComponent("Rút đơn ứng tuyển thành công");
-      return res.redirect(`/candidate/applications?success=${successMsg}`);
+
+      return res.redirect("/candidate/applications?success=withdraw");
     } catch (error: any) {
       return res.status(500).send("Lỗi rút đơn " + error.message);
     }

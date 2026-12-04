@@ -5,8 +5,11 @@ block styles
   link(rel="stylesheet", href="/css/pages/candidate/applications.css")
 
 block content
-  +toast(success, 'success')
-  +toast(error, 'error')
+  if success === 'withdraw'
+    +toast('Rút đơn ứng tuyển thành công!', 'success')
+  else if error === 'cannot_withdraw'
+    +toast('Không thể thu hồi đơn ứng tuyển này.', 'error')
+
 
   .page-header
     div
@@ -69,7 +72,7 @@ block content
                   a.btn.btn-outline.btn-sm(href=`/jobs/${app.job.id}`) Xem tin
                   if app.status === 'PENDING'
                     form.withdraw-form(action=`/candidate/applications/${app.id}/withdraw` method="POST")
-                      button.btn.btn-danger.btn-sm(type="submit")
+                      button.btn.btn-danger-soft.btn-sm(type="submit")
                         | Rút đơn
 
 block append scripts
