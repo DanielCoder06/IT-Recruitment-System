@@ -313,13 +313,24 @@ export class CompanyController {
   static async getApplicantDetail(req: Request, res: Response) {
     try {
       const companyId = req.user?.id;
+      if (!companyId) return res.redirect("/auth/login");
+
       const applicationId = req.params.id as string;
 
       const application = await prisma.application.findUnique({
         where: { id: applicationId },
         include: {
           candidate: {
-            include: { candidate: true },
+            select: {
+              id: true,
+              fullName: true,
+              email: true,
+              candidate: {
+                include: {
+                  projects: true,
+                },
+              },
+            },
           },
           job: true,
         },
@@ -336,6 +347,8 @@ export class CompanyController {
       res.render("company/applicant-detail", {
         title: "Chi tiết ứng viên",
         application: application,
+        applicationUser: application.candidate,
+        applicationProfile: application.candidate.candidate,
         user: req.user,
         activeMenu: "applications",
         success: req.query.success,

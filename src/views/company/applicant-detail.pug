@@ -20,37 +20,45 @@ block content
       .section-card
         h3.title Technical Skills
         .skills-container
-          span.skill-tag JavaScript
-          span.skill-tag Node.js
-          span.skill-tag Express.js
-          span.skill-tag PostgreSQL
-          span.skill-tag Prisma
-          span.skill-tag ReactJS
-          span.skill-tag Docker
+          if applicationProfile && applicationProfile.skills && applicationProfile.skills.length > 0
+            each skill in applicationProfile.skills
+              span.skill-tag= skill
+          else
+            p.empty-text Bạn chưa cập nhật kỹ năng nào.
 
       .section-card
-        h3.title Dự án đã tham gia
-        .timeline
-          .timeline-item
-            .project-header
-              h4 Hệ thống Quản lý Bán hàng (E-commerce API)
-              a.repo-link(href="https://github.com/example/ecommerce-api" target="_blank") GitHub Repo
-            span.time 01/2025 - 06/2025
-            .project-description
-              p 
-                strong Công nghệ: 
-                | Node.js, Express, PostgreSQL, Prisma.
-              p Thiết kế cơ sở dữ liệu và xây dựng RESTful API cho hệ thống bán hàng.
+        h3.title Projects
+        if applicationProfile && applicationProfile.projects && applicationProfile.projects.length > 0
+          .timeline
+            each proj in applicationProfile.projects
+              .timeline-item
+                .project-header
+                  h4= proj.title
+                  if proj.repoUrl
+                    a.repo-link(href=proj.repoUrl target="_blank") GitHub Repo
+                if proj.timeRange
+                  span.time= proj.timeRange
+                if proj.techStack || proj.description
+                  .project-description
+                    if proj.techStack
+                      p
+                        strong Tech Stack: 
+                        | #{proj.techStack}
+                    if proj.description
+                      p= proj.description
+
+        else
+          p.empty-text Ứng viên chưa cập dự án nào.
 
       .section-card
-        h3.title Chứng chỉ
-        ul.cert-list
-          li
-            strong TOEIC 800
-            span (IIG Việt Nam - 2024)
-          li
-            strong AWS Certified Cloud Practitioner
-            span (Amazon Web Services - 2025)
+        h3.title Certifications
+        if applicationProfile && applicationProfile.certificates && applicationProfile.certificates.length > 0
+            ul.cert-list 
+              each cert in applicationProfile.certificates
+                li 
+                  strong= cert
+        else
+          p.empty-text Ứng viên chưa cập nhật chứng chỉ nào.
 
     .profile-sidebar
       .profile-basic
@@ -67,14 +75,11 @@ block content
         h3 Học vấn
         .edu-item
           p.edu-label Trường học:
-          p.edu-value Đại học Bách Khoa TP.HCM
+          p.edu-value= (applicationProfile && applicationProfile.school) ? applicationProfile.school : 'Chưa cập nhật'
         .edu-item
           p.edu-label Ngành học:
-          p.edu-value Khoa học Máy tính
-        .edu-item
-          p.edu-label Khóa:
-          p.edu-value 2021 - 2025
-      
+          p.edu-value= (applicationProfile && applicationProfile.major) ? applicationProfile.major : 'Chưa cập nhật'
+        
       hr.divider
 
       .action-section
